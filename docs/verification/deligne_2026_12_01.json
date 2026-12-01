@@ -23,8 +23,9 @@
     "'RamanujanWeil.Arith.Deuring.Geom.G7.LevelIface.deligneBound_of_lvl' depends on axioms: [propext, Classical.choice, Quot.sound]"
   ],
   "external_dependencies_used": [
-    "AxiomMath/Weil: Weil.satisfiesWeilEstimate (Riemann hypothesis over finite fields), applied to H^1 of smooth projective curves (Ihara/CurveH1.lean, Ihara/HasseAll.lean)",
-    "AxiomMath/Stacks: the algebraic-geometry library (about 21,000 modules in the import closure)",
+    "AxiomMath/Stacks: Deligne's Weil II weight bound for lisse l-adic sheaves (Laumon Fourier route, StacksFrontier/.../EtaleCohomology/Trace/WeilII*) and the Grothendieck-Lefschetz trace formula, applied to symmetric powers of R^1 of the universal Weierstrass family (Ihara/WeilPackage.lean, Ihara/FinalApprox.lean)",
+    "AxiomMath/Stacks: algebraic geometry (Jacobians, Picard schemes, intersection theory, duality, abelian varieties); about 21,000 modules in the import closure",
+    "AxiomMath/Weil: Weil.satisfiesWeilEstimate (RH over finite fields), applied to H^1 of elliptic curves for Hasse's bound (Ihara/CurveH1.lean, Ihara/HasseAll.lean)",
     "Not used: AxiomMath/RamanujanPetersson"
   ],
   "source_sha256": {

@@ -27,18 +27,26 @@ declarations are used.
 
 ## The proof route
 
-The proof follows the **Ihara–Birch and Deuring** route. It does not use étale cohomology of the
-modular curve or Weil II for `Sym^k` sheaves. It does depend on two AxiomMath libraries:
+The proof follows the **Ihara–Birch and Deuring** route and depends on two AxiomMath libraries:
 
-* **[AxiomMath/Weil](https://github.com/AxiomMath/Weil)** provides the Riemann hypothesis over
-  finite fields (`Weil.satisfiesWeilEstimate`, proved there through ℓ-adic cohomology). It is
-  applied only to `H¹` of smooth projective curves
-  ([CurveH1](RamanujanWeil/Ihara/CurveH1.lean), [HasseAll](RamanujanWeil/Ihara/HasseAll.lean)),
-  giving the Hasse–Weil bound used by Ihara–Birch.
-* **[AxiomMath/Stacks](https://github.com/AxiomMath/Stacks)** is the algebraic-geometry library
-  behind about 21,000 modules of the import closure. It supplies Jacobians and Picard schemes,
-  intersection numbers on surfaces, duality, normalization and genus, abelian varieties, the cube
-  theorem and the `[n]^*` formula.
+* **[AxiomMath/Stacks](https://github.com/AxiomMath/Stacks)** supplies:
+  * the ℓ-adic machinery of the Ihara endgame: **Deligne's Weil II weight bound** for lisse
+    sheaves, proved along Laumon's Fourier-transform route
+    (`StacksFrontier/.../EtaleCohomology/Trace/WeilII*`), and the Grothendieck–Lefschetz trace
+    formula. Both are applied to symmetric powers of `R¹` of the universal Weierstrass family
+    ([WeilPackage](RamanujanWeil/Ihara/WeilPackage.lean),
+    [FinalApprox](RamanujanWeil/Ihara/FinalApprox.lean));
+  * all the algebraic geometry: Jacobians and Picard schemes, intersection numbers on surfaces,
+    duality, normalization and genus, abelian varieties, the cube theorem and `[n]^*`.
+* **[AxiomMath/Weil](https://github.com/AxiomMath/Weil)** supplies the Riemann hypothesis over
+  finite fields (`Weil.satisfiesWeilEstimate`), applied to `H¹` of elliptic curves for Hasse's
+  bound ([CurveH1](RamanujanWeil/Ihara/CurveH1.lean),
+  [HasseAll](RamanujanWeil/Ihara/HasseAll.lean)).
+
+What is new here is the comparison of traces. Weil II gives an exponential-sum identity for point
+counts of the Weierstrass family. Ihara–Birch, the Eichler–Selberg trace formula and Deuring's
+count of curves by trace turn this into a bound on `τ(p)`. The per-trace multiplicity bound that
+Deuring's count needs is proved through genus-2 Jacobians and theta curves on abelian surfaces.
 
 1. **Geometric estimate, Eichler–Selberg and Kronecker–Hurwitz**: these reduce the bound to a
    per-class Deuring multiplicity count over `GF(p, n)` (earlier milestones; see
@@ -67,10 +75,20 @@ Weil estimate to a Frobenius-stable 2-dimensional subspace of degree-11 cohomolo
 
 **Relation to AxiomMath/RamanujanPetersson.**
 [RamanujanPetersson](https://github.com/AxiomMath/RamanujanPetersson) proves the full
-Ramanujan–Petersson conjecture by Weil II on `Sym^k H¹` of the modular curve. This repository
-proves the Δ case by a different top-level argument: Weil only for curves, plus Ihara–Birch,
-Deuring and genus-2 Jacobians. It does not import that repository. Both rest on the same Weil and
-Stacks foundations, so the two proofs are independent above the foundations, not of them.
+Ramanujan–Petersson conjecture, also from Weil II on symmetric powers over the modular curve.
+This repository does not import it. Its trace comparison differs (Ihara–Birch, Eichler–Selberg,
+and Deuring counts made exact through theta/Jacobian finiteness), but the étale-cohomological
+input, Weil II and the trace formula, is the same AxiomMath formalization. The two proofs are
+independent only above that shared foundation.
+
+**Alternative foundations.** As of 2026-12-01:
+* [formal-arithmetic-geometry/weil-conjectures](https://github.com/formal-arithmetic-geometry/weil-conjectures)
+  is an independent Mathlib-only formalization of the Weil conjectures, including Weil II via
+  Laumon–Katz, on Lean v4.35.
+* [cslib-frontier](https://github.com/cslib-community/cslib-frontier) and
+  [TauCeti](https://github.com/TauCetiProject/TauCeti) have independent proofs of Hasse's bound.
+
+No independent library provides the Jacobian, Picard and abelian-surface theory used here.
 
 ## Status history
 
