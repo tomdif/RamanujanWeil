@@ -15,7 +15,23 @@ theorem RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound
 -- DeligneBound.bound : ∀ p, p.Prime → τ p ^ 2 ≤ 4 * p ^ 11
 ```
 
-It is in [`TFinal_Deligne.lean`](RamanujanWeil/Arith/TFinal_Deligne.lean), and `#print axioms` gives
+**Every `n`:** the full Ramanujan–Petersson bound for Δ is also proved:
+
+```lean
+theorem RamanujanWeil.TauPort.abs_tau_le_divisors_uncond (n : ℕ) :
+    |(τ n : ℝ)| ≤ (n.divisors.card : ℝ) * (n : ℝ) ^ (11 / 2 : ℝ)
+theorem RamanujanWeil.TauPort.abs_tau_le_rpow_uncond {δ : ℝ} (hδ : 0 < δ) :
+    ∃ C, 1 ≤ C ∧ ∀ n, |(τ n : ℝ)| ≤ C * (n : ℝ) ^ (11 / 2 + δ)
+```
+
+These are in [`TauPort/RamanujanPetersson.lean`](RamanujanWeil/TauPort/RamanujanPetersson.lean) and
+also use only the standard axioms. They combine the prime bound below with the Hecke theory of τ:
+Mordell multiplicativity and the Hecke recurrence at prime powers. That theory is ported from
+RamanujanLean into [`TauPort/`](RamanujanWeil/TauPort) (113 files). Statements are unchanged,
+apart from `Finsupp.single` → `AddMonoidAlgebra.single` in Laurent-polynomial lemmas, which
+Mathlib's new `AddMonoidAlgebra` structure requires.
+
+The prime bound is in [`TFinal_Deligne.lean`](RamanujanWeil/Arith/TFinal_Deligne.lean), and `#print axioms` gives
 only `propext`, `Classical.choice` and `Quot.sound`. τ is the computable coefficient of
 `Δ = q ∏ (1 − qᵏ)²⁴` from [Tau.lean](RamanujanWeil/Tau.lean), checked against τ(2) = −24,
 τ(3) = 252 and τ(5) = 4830 by kernel `decide`. No `sorry`, `native_decide`, or new axiom
@@ -141,6 +157,7 @@ To check the headline theorem alone:
 
 ```sh
 lake env lean RamanujanWeil/Arith/TFinalAxioms.lean
+lake env lean RamanujanWeil/TauPort/RPAxioms.lean
 ```
 
 On a memory-limited machine, compile single files through `scripts/leanlock.sh`, which allows
@@ -161,7 +178,7 @@ lake env lean RamanujanWeil/Arith/DeuringG7G2Desc2CanonAxioms.lean
 `v4.30.0-rc2`; this package uses the newer toolchain required by Weil/Stacks.
 [Tau.lean](RamanujanWeil/Tau.lean) copies its computable τ definition, keeping
 the namespace and statement identical. The mathematical input is now closed: `RamanujanTau.DeligneBound` is proved here. The
-repositories are still not a single importable dependency graph (different Lean toolchains).
-Downstream results stated under `[DeligneBound]` in RamanujanLean, such as
-`|τ(n)| ≤ d(n)·n^{11/2}`, therefore cannot import this proof directly. Doing so needs either a
-toolchain bump of RamanujanLean or a port of its Hecke multiplicativity files to this toolchain.
+repositories are still on different Lean toolchains, so the part of RamanujanLean needed for
+`|τ(n)| ≤ d(n)·n^{11/2}` (Hecke theory and its q-series prerequisites) was ported into
+[`TauPort/`](RamanujanWeil/TauPort). Other `[DeligneBound]` results in RamanujanLean (Voronoi,
+Selberg, Hafner) are not ported.

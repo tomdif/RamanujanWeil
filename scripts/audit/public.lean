@@ -142,3 +142,13 @@ section PublicAuditFinal
 #print axioms RamanujanWeil.Arith.Deuring.Geom.G7.LevelIface.deligneBound_of_lvl
 
 end PublicAuditFinal
+
+-- RamanujanWeil/TauPort/RPAxioms.lean
+section PublicAuditRP
+
+/-! Ramanujan–Petersson for every `n` (2026-12-01). -/
+
+#print axioms RamanujanWeil.TauPort.abs_tau_le_divisors_uncond
+#print axioms RamanujanWeil.TauPort.abs_tau_le_rpow_uncond
+
+end PublicAuditRP
