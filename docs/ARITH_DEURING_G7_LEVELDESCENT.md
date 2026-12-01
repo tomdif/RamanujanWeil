@@ -1,5 +1,7 @@
 # A3-ord, G7: `ThetaLevelDescent` reduced to module descent and ample descent (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). `LevelSectionDescent` is proved (`C19Final.levelSectionDescentTw_proved`, `TIface3`). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 > **Update, 2026-11-10:** [ample descent](ARITH_DEURING_G7_AMPLE.md) discharges
 > `GlueAmpleDescent` using Stacks 0B5V, which is present in the pinned dependency.
 > This corrects the earlier claim that the theorem was absent.

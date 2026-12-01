@@ -1,5 +1,7 @@
 # Finishing Deligne: plan from the frontier (2026-11-25)
 
+> **DONE 2026-12-01.** All eight Props are discharged. `RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound` uses standard axioms only ([TFinal_Deligne.lean](../RamanujanWeil/Arith/TFinal_Deligne.lean)). The Θ-stack (`ThetaDichotomyLvl`, `ThetaAlbaneseLvl`) was finished in 10 agent rounds; the leaf ledger is [THETA_STATUS.md](THETA_STATUS.md). The plan and log below are kept as history.
+
 `Arith/DeligneFrontier.lean` (`Frontier.deligneBound_of_frontier`, standard axioms) proves
 `RamanujanTau.DeligneBound` from eight named Props at every `GF(p, n)`. This file is the working
 plan for discharging them, ordered cheapest first (asset survey 2026-11-25).
@@ -442,3 +444,19 @@ abelian varieties, NS/Rosati, Lang's theorem, `ℙ¹ → A` constant.
 Library assets: intersection numbers on surfaces (0BEU/0BES/0BET, χ-formula), Künneth, curve RR,
 cube theorem, `[n]^*`, Jacobian + classifyingMap + seesaw + theta family, Abel bundle,
 genus-1 Abel–Jacobi iso (`Abel.isIso_abelJacobi_of_genus_eq_one`).
+
+## Completion log (2026-11-29 → 2026-12-01)
+
+* Θ-stack split into 47 leaves (docs/THETA_DECOMPOSITION.json): 20 Albanese, 27 Dichotomy.
+  Each was built by one agent and checked by a second adversarial agent, which re-ran
+  `#print axioms` through `scripts/leanlock.sh`.
+* Albanese A10, the difference-map divisor, was the hardest leaf. The JSON spec had a coordinate
+  error, and the convention was changed to `D(a,b) = ι b · u(a)⁻¹`. The fibre degree
+  `deg(−ι)^*L₀ = 2` comes from the `[2]`-pullback trick (`[2]^*L ≅ L³ ⊗ [-1]^*L`, `deg[2] = 16`,
+  so `L·[-1]^*L = L²`). Generic nonvanishing holds because otherwise `X` becomes a 1-dimensional
+  group scheme, which forces `deg Ω_X = 0`, contradicting `2g − 2 = 2`.
+* Stacks needed one local, elaboration-only patch (docs/stacks_patches). Several upstream modules
+  were vendored when their imports did not build under this Mathlib (C7InvEnd, TAlbR4_DiffDeg,
+  and `curveFibreDegree_baseObj_eq` in TAlbR9_A10g1).
+* Final assembly: `TFinal_Deligne.lean`. Verification record:
+  docs/verification/deligne_2026_12_01.json.

@@ -1,5 +1,7 @@
 # A3-ord progress: geometric steps G2, G3, G4 (session of 2026-11-08)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `docs/ARITH_DEURING_PLAN.md`. The algebraic end (D-ALG, D-ASM) is unchanged.
 This session started the geometric side, working only against Stacks/Mathlib APIs. All new files
 are axiom-clean: only `propext`, `Classical.choice`, `Quot.sound`, with no

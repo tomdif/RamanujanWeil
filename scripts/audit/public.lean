@@ -129,3 +129,16 @@ open RamanujanWeil.Arith.Deuring.Geom.G7.Genus2Descent.Desc2
 #print axioms genus2FrobDescent_of_presRigid_of_fixed
 
 end PublicAudit4
+
+-- RamanujanWeil/Arith/TFinalAxioms.lean
+section PublicAuditFinal
+
+/-! The unconditional Deligne bound (2026-12-01). -/
+
+#print axioms RamanujanWeil.Arith.TFinal.deligneBound
+#print axioms RamanujanWeil.Arith.TFinal.thetaDichotomyLvl_proved
+#print axioms RamanujanWeil.Arith.TFinal.thetaAlbaneseLvl_proved
+#print axioms RamanujanWeil.Arith.TFinal.a10Statement
+#print axioms RamanujanWeil.Arith.Deuring.Geom.G7.LevelIface.deligneBound_of_lvl
+
+end PublicAuditFinal

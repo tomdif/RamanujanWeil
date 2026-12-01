@@ -1,5 +1,7 @@
 # Scouting report: discharging the realization hypothesis behind Deligne's bound τ(p)² ≤ 4p¹¹
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The realization route itself remains a conditional reduction and is not needed. The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 Status 2026-11-08. This is a scouting report. Nothing below is formalized beyond two probe files
 (`scratch/ProbeWeilII.lean`, which compiles axiom-clean, and `scratch/ProbeInterfaces.lean`, which
 checks statements and contains one `sorry` placeholder). The numerical identities were checked

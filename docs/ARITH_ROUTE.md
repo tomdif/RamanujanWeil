@@ -1,5 +1,7 @@
 # Arithmetic route to `IharaIdentity`: decision memo
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 > **Status 2026-11-09:** superseded in part. Exact Deuring is no longer needed (docs/ARITH_DEURING_APPROX.md); the current frontier and open named Props (`TateFinitenessPolAll`, `RadicialDual`, `DeuringClassLatticeAll`) are listed in README.md. Progress: ARITH_DEURING_G1*, G5, G6, G7, G7FIN, G8, MULT.
 
 

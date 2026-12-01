@@ -1,5 +1,7 @@
 # A3-ord, final: route re-examination and the Tate-free per-class count (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `ARITH_DEURING_G7FIN.md` (route F2′, steps W / D / Θ / J / C),
 `ARITH_DEURING_APPROX.md` (approximate endgame) and `ARITH_DEURING_CLASSLATTICE.md`.
 New files only, audited in `RamanujanWeil/Arith/DeuringFinalAxioms.lean`:

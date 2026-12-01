@@ -1,5 +1,7 @@
 # A3-ord, G7-fin: is there a cheap route to `QuotientFiniteness`? Route decision and first layer (2026-11-09)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `ARITH_DEURING_G7.md` (Tate's gluing argument modulo `QuotientFiniteness`),
 `ARITH_DEURING_MULT.md` (`TateFinitenessAll ⇒ mult ≤ 1`) and `ARITH_DEURING_G8.md`. New files,
 audited in `RamanujanWeil/Arith/DeuringG7FinAxioms.lean`:

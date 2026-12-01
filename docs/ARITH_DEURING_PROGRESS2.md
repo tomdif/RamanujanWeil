@@ -1,5 +1,7 @@
 # A3-ord progress, session 2: G3 completion, G4 on `Hom(A, B)`, G1 descent (2026-11-08)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `docs/ARITH_DEURING_PLAN.md` and `docs/ARITH_DEURING_PROGRESS.md` (session 1:
 G2, G3 injectivity/divisibility/saturation, G4 on `End`). The framework is unchanged: abelian
 varieties are Stacks group objects over `k̄ = AlgebraicClosure 𝔽_q`, and the `𝔽_q`-structure is

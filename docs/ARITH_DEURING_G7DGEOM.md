@@ -1,5 +1,7 @@
 # A3-ord, G7-D-geom: the theta group of 𝒪(N·O), constructed (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `ARITH_DEURING_G7D.md` (§3, item **D-geom**). New files only, audited in
 `RamanujanWeil/Arith/DeuringG7DGeomAxioms.lean`:
 

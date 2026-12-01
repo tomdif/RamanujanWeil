@@ -1,5 +1,7 @@
 # A3-ord, G7 C-descent: `Genus2FrobDescent` (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 Target: `Genus2FrobDescent K` (`Arith/DeuringG7PrincipalFinModel.lean`,
 `docs/ARITH_DEURING_G7_PRINCIPAL.md` §1). A smooth proper geometrically irreducible genus-2
 curve `X / k̄` with a twisted Frobenius `Ψ` (`Ψ ≫ s = s ≫ F`) is the base change of a genus-2
