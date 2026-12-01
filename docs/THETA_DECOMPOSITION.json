@@ -1,0 +1,826 @@
+{
+ "audit": {
+  "findings": [
+   "How the two Props are used. Both go through one path: C3FrobStable.deligneBound_of_three -> C2ThetaPsi.deligneBound_of_thetaΨ -> C2Psi.LevelDescent.deligneBound_of_Ψ, with C2PsiFin.principalFinitenessΨ_of_thetaJacobianModelΨ fed by C2ThetaPsi.thetaJacobianModelΨ_of_gaps. thetaJacobianModelΨ_of_gaps is the ONLY place either Prop is applied, and only ever at B = (G n).B, πB = (G n).πB S.π S'.π hv, f = (G n).q. Its PrincipallyPolarizedTw hypothesis comes from PrincipalFinitenessΨ's `∀ n` hypothesis, which in turn comes from LevelSectionDescentTw in C2Psi.thetaDescentFiniteness_of_splitΨΨ. ThetaAlbanese is also named in DeligneFrontier.lean, DeligneFrontierTheta.lean and DeuringG7FrobCentral.lean (the old non-Ψ route). Those files must keep compiling, so the existing Props should stay and the new variants be added next to them.",
+   "How ThetaAlbanese's conclusion is used. The `jac` field of Genus2JacModel is read only in DeuringG7PrincipalFin.exists_equivIso_of_genus2, at ONE site: S from BigFppfSite.exists_containing {M.X, M'.X, Spec k̄}. That site depends on the other family member M', so ThetaAlbanese cannot be restricted to one site chosen in advance without a site-change lemma for Pic⁰, and the library has none. Since a proof will build everything inside an arbitrary S anyway, the `∀ S` quantifier costs about nothing. Recommendation: keep it.",
+   "The base point σ costs nothing. exists_equivariant_jacobianIso (DeuringG7CJacIso:255) takes arbitrary σ, σ' and only needs α ≫ s' = s. Applying it with α = 𝟙 and the same curve gives an equivariant iso jacobianGrp σ ≅ jacobianGrp σ'. So a ThetaAlbanese proved for one convenient σ gives it for every σ in about 40 lines (with CJac.exists_equivIso_of_jac). Note that abelJacobi_comp_jacobianFrobenius (DeuringG1Frob:138) needs σ fixed by Ψ (hσΨ). A genus-2 curve over 𝔽_q with q ≤ 13 can have no 𝔽_q-point, so a proof must not assume σ is Ψ-fixed.",
+   "The product branch cannot be dropped. B_n is isogenous to E×E', which is itself a product, so the premise 'not isogenous to a product' never holds. Example of a product B_n: take E = E' and v_n = α restricted to E[N], where α ∈ ℤ[π] has norm ≡ −1 mod N. Such α exists for every N, since a nondegenerate binary quadratic form represents every unit mod an odd prime power. Then v_n is anti-isometric and Frobenius-equivariant, and (x,y) ↦ (y − αx, Nx) has kernel exactly graph(v_n), so B_n ≅ E×E as groups. The product case with reducible Θ also happens: take f = [[x, −ȳ],[y, x̄]] with |x|²+|y|² = N and x, y coprime. Its kernel is a graph and it pulls the product polarization back to N·(λ×λ'). So the branch is needed. It is already as weak as it can be: it is consumed only by the proved prodJacModel_of_prodIso, needs B ≅ C₁⊗C₂ as group objects only, and needs no compatibility with the polarization.",
+   "The generic hypotheses of ThetaDichotomyΨ give the prover almost nothing. f is only surjective with finite kernel on points (in characteristic p it could be purely inseparable), its degree and étaleness are unknown, and L has no stated relation to f. So the current statement forces the intrinsic theory: χ(L) = L²/2, Mumford vanishing H^i(L) = 0, adjunction with K_B = 0 and NS. All of these are listed as library ABSENCES. The level data already exists in C19Final.levelSectionDescentTw_proved but is thrown away there: `eN : (pullback Q.q.left).obj N.obj ≅ externalTensorProduct S.J.hom S'.J.hom LD.L LD₁.L`, `hqi : G.q.left ≫ e.inv.left = Q.q.left` and `etale_q Q`. Keeping it costs about 15–30 lines in C19: pullbackComp(G.q.left, e.inv.left), then pullbackCongr hqi, then eN. Both sides already live on (S.J ⊗ S'.J).left in the spelling C19 uses, so the risk of KERNEL PITFALL (b) is low.",
+   "What the level data buys (q étale, rank N² = |Γ_n|, ℓ invertible, q^*L ≅ O(N·O) ⊠ O(N·O')): (i) H^i(B, F) ↪ H^i(A, q^*F) by a trace splitting, which with Künneth and curve RR gives vanishing for L^{±1} with no Mumford theory; (ii) L² = 2 from D = Z(q^*t) on E×E' with D² = 2N² (Tag 0BET and Künneth) and deg q = N²; (iii) p_a(Θ) = 2 from the degree-N² étale cover D → Θ and adjunction on E×E', where ω is trivial by Künneth. For this to reach ThetaAlbanese, the theta curve it receives must be the zero scheme of THIS L. With an arbitrary L' (IsThetaCurve only says ∃ L), comparing L' to L needs Néron–Severi theory. So the restatement must tie the curve to the level L through C3FrobStable, whose proof already keeps L and t and changes only the translate.",
+   "thetaFrobStableΨ already builds the tied data: T'.incl := j.hom ≫ iZ ≫ (transl y).left with the same L and t. It is lost only because the result is stated as `∃ T'` with T'.isTheta : ∃ L. A variant that exposes (y, j) costs about 30 lines and needs no new mathematics.",
+   "Not useful: (a) restricting to infinitely many n. Finite.exists_ne_map_eq_of_infinite would allow it, but no per-n simplification was found; Θ can still be reducible for large N, because sums of two norms persist. (b) Dropping IsMonHom or the Frobenius clause from IsJacobianOf. exists_frobHom_of_graphFiniteness (DeuringG7FinCore:106) needs a scheme-level equivariant group iso to produce α : E ⟶ E', and the Frobenius clause cannot be recovered downstream without Albanese-type generation by aj(X). (c) Moving the projVar, projMor and σ fields out of ThetaCurveGeom only moves work around, except σ (see restatement 5).",
+   "No restatement below smuggles assumptions. ThetaAlbaneseLvl follows from ThetaAlbanese in one line (σ := T.σ; extra hypotheses ignored). ThetaDichotomyLvl has strictly more hypotheses than ThetaDichotomyΨ, but its theta branch names the given L instead of ∃ L. So it is not a literal weakening of the output, though it is exactly what any proof produces, because the given L is the only line bundle the prover knows anything about. Every new hypothesis is already proved upstream: LevelPolarization from C19; FrobDefined, Lang and the trace and ordinary conditions are all available inside thetaJacobianModelΨ_of_gaps (frobDefined_of_central, lang_πB, ht/hp/hlt)."
+  ],
+  "restatements": [
+   {
+    "name": "R0 LevelPolarization (enabler; replaces PrincipallyPolarizedTw on the critical path)",
+    "lean_statement": "-- C2Psi.lean, namespace LevelDescent, with the same opens and instance context as C19Final (B4, B6, PicBridge)\nstructure LevelPolarization {W W' : WeierstrassCurve K} [W.IsElliptic] [W'.IsElliptic] (S : Jac.JacSite W) (S' : Jac.JacSite W') {ℓ : ℕ}\n    (v : ∀ n, Tor S.J (ℓ ^ (n + 1)) ≃+ Tor S'.J (ℓ ^ (n + 1))) (hv : ∀ n x, v n (torAct S.π _ x) = torAct S'.π _ (v n x))\n    (n : ℕ) (G : Glue (Γ ℓ v n)) where\n  L : G.B.left.Modules\n  inv : letI : G.B.left.Over (Spec (.of (AlgebraicClosure K))) := ⟨G.B.hom⟩; Stacks.Ample.IsInvertibleModule G.B.left L\n  amp : … Stacks.Ample.IsAmple G.B.left L\n  h0 : … Module.finrank (AlgebraicClosure K) Γ(L, ⊤) = 1\n  tw : ∀ ψ : G.B.left ≅ G.B.left, ThetaJ.IsTwist (G.πB S.π S'.π hv) ψ → ∃ c : Pt G.B,\n    Nonempty ((Scheme.Modules.pullback ψ.hom).obj L ≅ (Scheme.Modules.pullback (transl c).left).obj L)\n  LD : B4.LineWithDivisor S.J.hom (DJ W S (ℓ ^ (n + 1)))\n  LD' : B4.LineWithDivisor S'.J.hom (DJ W' S' (ℓ ^ (n + 1)))\n  pullIso : (Scheme.Modules.pullback G.q.left).obj L ≅ externalTensorProduct S.J.hom S'.J.hom LD.L LD'.L\n\ntheorem LevelPolarization.toTw (P : LevelPolarization S S' v hv n G) : PrincipallyPolarizedTw G.B (G.πB S.π S'.π hv)\n-- LevelSectionDescentLvl K : same binders as LevelSectionDescentTw, conclusion Nonempty (LevelPolarization S S' v hv n G)\n-- PrincipalFinitenessΨ / ThetaJacobianModelΨ: replace (∀ n, PrincipallyPolarizedTw …) with (∀ n, Nonempty (LevelPolarization S S' v hv n (G n)))",
+    "why_sufficient": "C19 already constructs every field. pullIso = (pullbackComp G.q.left e.inv.left).app N ≪≫ (pullbackCongr hqi).app N ≪≫ eN, where hqi : G.q.left ≫ e.inv.left = Q.q.left is already in the proof. The data reaches thetaJacobianModelΨ_of_gaps unchanged, and toTw keeps the old plain and Tw consumers working (principalFinitenessΨ_of).",
+    "downstream_changes": "C2Psi: add the structure, toTw and LevelSectionDescentLvl; change the hypothesis of PrincipalFinitenessΨ; principalFinitenessΨ_of projects through toTw; update thetaDescentFiniteness_of_splitΨΨ and deligneBound_of_Ψ. C19Final: levelSectionDescentLvl_proved (+15–30 lines; build the iso as a generic lemma over variables per the fix pattern if the kernel balks). C2PsiFin: ThetaJacobianModelΨ hypothesis and principalFinitenessΨ_of_thetaJacobianModelΨ (mechanical: hP n). C2ThetaPsi/C3FrobStable: signatures of deligneBound_of_thetaΨ and deligneBound_of_three.",
+    "est_savings_lines": -250
+   },
+   {
+    "name": "R1 ThetaDichotomyLvl (specialize to level quotients, tie the theta curve to the given L, take every available hypothesis)",
+    "lean_statement": "def ThetaDichotomyLvl : Prop :=\n  ∀ (W W' : WeierstrassCurve K) [W.IsElliptic] [W'.IsElliptic] (S : Jac.JacSite W) (S' : Jac.JacSite W'),\n    traceOfFrob W' = traceOfFrob W → ¬ (ringChar K : ℤ) ∣ traceOfFrob W → traceOfFrob W ^ 2 < 4 * (Nat.card K : ℤ) →\n    ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ 2 → IsUnit (ℓ : AlgebraicClosure K) →\n    ∀ (v : ∀ n : ℕ, Tor S.J (ℓ ^ (n + 1)) ≃+ Tor S'.J (ℓ ^ (n + 1))) (hv : ∀ n x, v n (torAct S.π _ x) = torAct S'.π _ (v n x))\n      (n : ℕ) (G : Glue (Γ ℓ v n)) (P : LevelDescent.LevelPolarization S S' v hv n G),\n      (letI : G.B.left.Over (Spec (.of (AlgebraicClosure K))) := ⟨G.B.hom⟩; letI := P.inv\n       ∃ (t : Γ(P.L, ⊤)) (_ : t ≠ 0) (b : Pt G.B) (T : ThetaCurveGeom G.B)\n         (j : T.X ≅ (Stacks.RegularSectionSequence.zeroScheme G.B.left P.L t).subscheme),\n         T.incl = j.hom ≫ (Stacks.RegularSectionSequence.zeroScheme G.B.left P.L t).subschemeι ≫ (transl b).left) ∨\n      ∃ (C₁ C₂ : Over (Spec (.of (AlgebraicClosure K)))) (_ : GrpObj C₁) (_ : GrpObj C₂)\n        (_ : IsAbelianVariety (AlgebraicClosure K) C₁) (_ : IsAbelianVariety (AlgebraicClosure K) C₂),\n        abelianVarietyDimension C₁ = 1 ∧ abelianVarietyDimension C₂ = 1 ∧ ∃ e : G.B ≅ C₁ ⊗ C₂, IsMonHom e.hom",
+    "why_sufficient": "thetaJacobianModelΨ_of_gaps only ever applies the dichotomy at (G n).B with the polarization that LevelSectionDescent built. From (P, t, b, j) it rebuilds IsThetaCurveΨ ⟨P.L, P.inv, P.amp, P.h0, P.tw, t, ht0, b, j, hincl⟩ for thetaFrobStableΨ, so nothing downstream changes beyond plumbing. The product branch is unchanged and still feeds the proved prodJacModel_of_prodIso. The hypotheses q étale (etale_q / Glue.rank: degree N²), pullIso and h⁰ = 1 make L² = 2 (Tag 0BET on E×E') and p_a(Θ) = 2 (étale cover D → Θ, Künneth adjunction) concrete. That replaces RR and vanishing on abelian surfaces, adjunction with K_B = 0, and NS, all of which are absent from the library.",
+    "downstream_changes": "C2ThetaPsi: new def; thetaJacobianModelΨ_of_gaps uses hΘ … (Classical.choice (hP n)) and assembles IsThetaCurveΨ from P. ThetaDichotomyΨ can stay for reference, but deligneBound_of_thetaΨ and deligneBound_of_three take ThetaDichotomyLvl. Old DeligneFrontier* files are untouched.",
+    "est_savings_lines": 5000
+   },
+   {
+    "name": "R2 thetaFrobStableΨ_tied (expose the translate; keep the link to L and t)",
+    "lean_statement": "theorem thetaFrobStableΨ_tied {B : Over (Spec (.of (AlgebraicClosure K)))} [GrpObj B] [IsAbelianVariety (AlgebraicClosure K) B]\n    (πB : B ⟶ B) [IsMonHom πB] (ψ : B.left ≅ B.left) (hψ : IsTwist πB ψ) (hdef : FrobDefined B ψ)\n    (hLang : ∀ x : Pt B, ∃ y : Pt B, (y ≫ πB) * y⁻¹ = x)\n    (L : B.left.Modules) [Stacks.Ample.IsInvertibleModule B.left L] (hfin : finrank Γ(L, ⊤) = 1)\n    (hcompat : ∀ ψ, IsTwist πB ψ → ∃ c, Nonempty (ψ^*L ≅ (transl c)^*L)) (t : Γ(L, ⊤)) (ht0 : t ≠ 0) (b : Pt B)\n    (T : ThetaCurveGeom B) (j : T.X ≅ (zeroScheme B.left L t).subscheme)\n    (hincl : T.incl = j.hom ≫ (zeroScheme B.left L t).subschemeι ≫ (transl b).left) :\n    ∃ (T' : ThetaCurveGeom B) (Ψ : T'.X ⟶ T'.X) (y : Pt B) (j' : T'.X ≅ (zeroScheme B.left L t).subscheme),\n      IsIso Ψ ∧ Ψ ≫ T'.incl = T'.incl ≫ ψ.hom ∧ T'.incl = j'.hom ≫ (zeroScheme B.left L t).subschemeι ≫ (transl y).left",
+    "why_sufficient": "The existing proof already sets T'.X := T.X and T'.incl := j.hom ≫ iZ ≫ (transl y).left with the same L and t. It only forgets this when packing T'.isTheta. Returning j' := j and y keeps the level polarization attached to the curve that ThetaAlbaneseLvl receives.",
+    "downstream_changes": "C3FrobStable: add the variant, or refactor thetaFrobStableΨ to be its corollary (about 30 lines). thetaJacobianModelΨ_of_gaps calls the tied version and passes (t, y, j') to ThetaAlbaneseLvl. ThetaFrobStableΨ stays proved for the old interfaces.",
+    "est_savings_lines": -40
+   },
+   {
+    "name": "R3 ThetaAlbaneseLvl (level quotient, tied polarization, every available hypothesis)",
+    "lean_statement": "def ThetaAlbaneseLvl : Prop :=\n  ∀ (W W' : WeierstrassCurve K) [W.IsElliptic] [W'.IsElliptic] (S : Jac.JacSite W) (S' : Jac.JacSite W'),\n    traceOfFrob W' = traceOfFrob W → ¬ (ringChar K : ℤ) ∣ traceOfFrob W → traceOfFrob W ^ 2 < 4 * (Nat.card K : ℤ) →\n    ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ 2 → IsUnit (ℓ : AlgebraicClosure K) →\n    ∀ (v …) (hv …) (n : ℕ) (G : Glue (Γ ℓ v n)) (P : LevelDescent.LevelPolarization S S' v hv n G)\n      (ψ : G.B.left ≅ G.B.left) (hψ : IsTwist (G.πB S.π S'.π hv) ψ), FrobDefined G.B ψ →\n      (letI := P.inv\n       ∀ (t : Γ(P.L, ⊤)), t ≠ 0 → ∀ (y : Pt G.B) (T : ThetaCurveGeom G.B)\n         (j : T.X ≅ (zeroScheme G.B.left P.L t).subscheme),\n         T.incl = j.hom ≫ (zeroScheme G.B.left P.L t).subschemeι ≫ (transl y).left →\n         ∀ (Ψ : T.X ⟶ T.X), IsIso Ψ → ∀ h : Ψ ≫ T.incl = T.incl ≫ ψ.hom,\n           IsJacobianOf K (T.incl ≫ G.B.hom) Ψ (T.hΨ h hψ.base) T.σ T.hσ G.B (G.πB S.π S'.π hv))\n\ntheorem thetaAlbaneseLvl_of (h : ThetaAlbanese K) : ThetaAlbaneseLvl K  -- one line: ignore the extra hypotheses",
+    "why_sufficient": "thetaJacobianModelΨ_of_gaps fills the `jac` field only for (G n).B, with the T' and Ψ from R2, which now carry (t, y, j'), and it has P, hdef and the trace conditions in scope. The conclusion is still IsJacobianOf, so DeuringG7PrincipalFin.exists_equivIso_of_genus2 and the pigeonhole are untouched. It is logically weaker than ThetaAlbanese (thetaAlbaneseLvl_of). For degree one: vanishing H^1(B, L^{-1}) = 0, i.e. Pic⁰(B) ↪ Pic⁰(Θ), and |K(L)| = 1 come from q (étale, degree N² prime to p) and pullIso, using the transfer to E×E', Künneth and curve RR, instead of Mumford's vanishing theorem and the dual abelian variety.",
+    "downstream_changes": "DeuringG7ThetaJ (or C2ThetaPsi): new def plus thetaAlbaneseLvl_of. thetaJacobianModelΨ_of_gaps uses it. deligneBound_of_thetaΨ and deligneBound_of_three take ThetaAlbaneseLvl. DeligneFrontier, DeligneFrontierTheta and DeuringG7FrobCentral keep ThetaAlbanese unchanged.",
+    "est_savings_lines": 2000
+   },
+   {
+    "name": "R4 base point chosen by the ThetaAlbanese prover (optional)",
+    "lean_statement": "-- the conclusion of ThetaAlbaneseLvl becomes:\n∃ (σ : Spec (.of (AlgebraicClosure K)) ⟶ T.X) (hσ : σ ≫ T.incl ≫ G.B.hom = 𝟙 _),\n  IsJacobianOf K (T.incl ≫ G.B.hom) Ψ (T.hΨ h hψ.base) σ hσ G.B (G.πB S.π S'.π hv)\n-- optionally drop the σ/hσ fields from a new ThetaCurveGeom' used only on the Lvl path",
+    "why_sufficient": "Genus2JacModel takes σ and hσ from whoever supplies `jac`, and exists_equivIso_of_genus2 puts no condition on σ (exists_equivariant_jacobianIso accepts arbitrary σ, σ'). It is equivalent to the ∀σ form through exists_equivariant_jacobianIso with α = 𝟙 plus CJac.exists_equivIso_of_jac, so it is no stronger in content. The Albanese prover may then pick σ to make aj ≫ e = incl hold exactly (no translation term). If σ is dropped from ThetaCurveGeom', the dichotomy prover no longer has to produce a k̄-point.",
+    "downstream_changes": "thetaJacobianModelΨ_of_gaps takes σ and hσ from the ∃ instead of T'.σ (about 10 lines). With ThetaCurveGeom', thetaFrobStableΨ_tied and ThetaDichotomyLvl would use the σ-free structure (about 50 lines of duplication).",
+    "est_savings_lines": 150
+   },
+   {
+    "name": "R5 keep the ∀-site quantifier in IsJacobianOf and the product branch (no change)",
+    "lean_statement": "-- IsJacobianOf unchanged (∀ S : BigFppfSite, S.Contains X → S.Contains Spec k̄ → …)\n-- product disjunct of ThetaDichotomyLvl unchanged: ∃ C₁ C₂ elliptic, ∃ e : G.B ≅ C₁ ⊗ C₂, IsMonHom e.hom",
+    "why_sufficient": "The site used downstream depends on the second family member, the library has no site-change lemma for Pic⁰, and a proof is uniform in S anyway, so restricting the site saves nothing and would need new transfer theory. The product branch really occurs for level quotients (anti-isometric v_n = α|E[N] with α ∈ ℤ[π] of norm ≡ −1 mod N, or f = [[x,−ȳ],[y,x̄]] with |x|²+|y|² = N), so dropping it would make the Prop false. It is already minimal: group-object iso only, consumed by the proved prodJacModel_of_prodIso and exists_equivIso_of_prod.",
+    "downstream_changes": "None.",
+    "est_savings_lines": 0
+   }
+  ]
+ },
+ "albanese": {
+  "target": "RamanujanWeil.Arith.Deuring.Geom.G7.ThetaJ.ThetaAlbanese K (RamanujanWeil/Arith/DeuringG7ThetaJ.lean:147): for B an abelian variety over K̄ with a twist ψ of πB (IsTwist), T : ThetaCurveGeom B and Ψ with Ψ ≫ T.incl = T.incl ≫ ψ.hom, prove IsJacobianOf K (T.incl ≫ B.hom) Ψ _ T.σ T.hσ B πB (DeuringG7PrincipalFinModel.lean:53). That is, for every big fppf site S containing X and Spec K̄, give e : (jacobianGrp S hX hk f T.σ _).X ≅ B with IsMonHom e.hom and e.hom ≫ πB = jacobianFrobenius … Ψ … ≫ e.hom.",
+  "plan_summary": "Read-only plan; nothing was compiled.\n\nMap. Build φ_B : B → J_X as the classifying map of the Mumford class Λ = B_Q(u∘pr_X, pr_B) on X × B. Here Q(f) = [f^*L₀] (Stacks.CurvePower.classQ), B_Q = Stacks.QuadraticMap.cubeBilin, L₀ is the theta bundle translated so that X = Z(s₀) exactly, and u = incl·(incl σ)⁻¹. This is the library's polarizationClass (CurvePicard/PolarizationSeesaw.lean:164) with the abelian variety J replaced by B and aj replaced by u. The library already provides most of the pieces: classQ_cube (the theorem of the cube, CurvePowerSumMap.lean:307), cubeBilin_add_right, schemePullbackClass_cubeBilin_classQ, classifyingMap_add/_comp/_eq_classifyingMap_iff (CurvePicard/AbelJacobi.lean), the seesaw at points exists_eq_schemePullbackClass_of_points (SeesawPoints.lean:68), and overHom_ext_of_points (Variety/RationalPointsHomExt.lean:34). Then e := (asIso φ_B).symm.\n\nHomomorphism. φ_B is a homomorphism directly from the cube relation, so no separate rigidity theorem is needed.\n\nFrobenius compatibility. This follows from ψ^*L₀ ≅ L₀ (X is ψ-stable and X = Z(s₀)), πB ≫ ψ = F_B (IsTwist), FX_nat, and jacobianHomAddEquiv_comp_jacobianFrobenius (CurvePicard/JacobianFrobenius.lean). The proof is pure class bookkeeping on X × B, with the kernel-spelling risk noted under risks.\n\nDegree one, the hard part, in two steps.\n(a) Riemann identity φ_B ∘ u = −aj_X. Pull the section s₀ back along the difference map D(x,y) = incl x · (u y)⁻¹ on X × X. By construction its zero scheme contains the diagonal Δ and the horizontal curve X×{σ}. Adjunction gives a relative degree of 2: Ω_B is free (GroupScheme/Differentials.lean:233), the conormal of X = Z(s₀) is L₀⁻¹|_X, and deg Ω_X = 2g−2 (Curves/DifferentialsDegreeGenus.lean:71). So D^*L₀ = O(Δ) + O(X×σ) modulo classes pulled back from the first factor, by the seesaw. Bilinearity then turns this into −aj.\n(b) Function fields. Σ_u(x,y) = u x · u y is swap-invariant, and φ_B ∘ Σ_u = −Σ_aj. So K(J) ⊆ K(B) ⊆ K(X×X)^{swap}. The Abel map Hilb² → J is birational (Jacobian/AbelBirational.lean:206), which gives K(J) = K(X×X)^{swap}. Hence K(B) = K(J): φ_B is birational, so it is an isomorphism over a dense open (BirationalDenseOpenIso/Basic.lean:119). Translating that open by points of J makes it an isomorphism everywhere.\n\nWhat is genuinely absent: identifying K(Hilb²) with K(X×X)^{S₂} (the quotient X² → Sym² = Hilb²), and a dimension-of-image fact used to show Σ_u is dominant. Five leaves can be started now: A1, A3, A13a, A16, A18.\n\nTotal estimate: about 5.0–8.0k lines, consistent with the doc's 5–9k.",
+  "leaves": [
+   {
+    "id": "A1",
+    "title": "thetaNormalize: untranslated theta section",
+    "lean_statement": "theorem ThetaCurveGeom.exists_zeroScheme_eq {K} [Field K] [Fintype K] {B : Over (Spec (.of (AlgebraicClosure K)))} [GrpObj B] [IsCommMonObj B] (T : ThetaCurveGeom B) :\n  letI : B.left.Over (Spec (.of (AlgebraicClosure K))) := ⟨B.hom⟩\n  ∃ (L₀ : B.left.Modules) (_ : Stacks.Ample.IsInvertibleModule B.left L₀) (s₀ : Γ(L₀, ⊤)) (_ : s₀ ≠ 0)\n    (j : T.X ≅ (Stacks.RegularSectionSequence.zeroScheme B.left L₀ s₀).subscheme),\n    T.incl = j.hom ≫ (Stacks.RegularSectionSequence.zeroScheme B.left L₀ s₀).subschemeι\n  -- L₀ := (transl b⁻¹).left^* L, s₀ := pulled-back section (IsThetaCurve def DeuringG7ThetaJ.lean:60)",
+    "math_proof": "IsThetaCurve gives L, t, b and j with incl = j ≫ ι_{Z(t)} ≫ t_b. Let L₀ = t_b⁻¹^*L... more precisely pull back L along the inverse translation, so that Z(t_{b}^{-1*} t) = t_b(Z(t)) as closed subschemes; the zero scheme commutes with pullback along an isomorphism. Compose j with the induced iso of subschemes.",
+    "depends_on": [],
+    "library_refs": [
+     "RamanujanWeil/Arith/DeuringG7ThetaJ.lean:60 (IsThetaCurve), :55 (transl)",
+     "RamanujanWeil/Arith/C3FrobStable.lean (transl_eq_translate, G6.translate_mul_hom, zero-scheme comap pattern in thetaFrobStableΨ)",
+     "RamanujanWeil.C3.comap_zeroScheme_eq_of_iso, RamanujanWeil.C3.exists_restrict_iso (used in C3FrobStable.lean)",
+     "StacksFrontier RegularSectionSequence.zeroScheme"
+    ],
+    "est_lines": 150
+   },
+   {
+    "id": "A2",
+    "title": "psiPullbackIso: ψ^*L₀ ≅ L₀",
+    "lean_statement": "theorem psi_pullback_iso {B} [GrpObj B] (T : ThetaCurveGeom B) (L₀ s₀ j as in A1) (ψ : B.left ≅ B.left) {Ψ : T.X ⟶ T.X} [IsIso Ψ] (h : Ψ ≫ T.incl = T.incl ≫ ψ.hom) :\n  Nonempty ((Scheme.Modules.pullback ψ.hom).obj L₀ ≅ L₀)",
+    "math_proof": "(Z(s₀)).comap ψ = Z(ψ^*s₀). Since Ψ is an isomorphism and incl∘Ψ = ψ∘incl, ψ⁻¹(image incl) = image incl as closed subschemes, so Z(ψ^*s₀) = Z(s₀). An invertible sheaf with a regular section is determined by its zero divisor: L₀⁻¹ ≅ I_{Z(s₀)} via s₀, and likewise for ψ^*L₀. Equal ideal sheaves therefore give the isomorphism. ψ lies over Frobenius rather than over K̄, which does not matter for this scheme-level statement.",
+    "depends_on": [
+     "A1"
+    ],
+    "library_refs": [
+     "CurvePicard/NormalizedDivisors.lean:164 eq_of_divisorSheaf_iso (converse direction; adapt)",
+     "Stacks.Divisors.invertibleSheaf' (used CurvePicard/ThetaPolarization.lean thetaDivisorJ)",
+     "RamanujanWeil.C3.comap_zeroScheme_eq_of_iso (opposite direction, template)"
+    ],
+    "est_lines": 250
+   },
+   {
+    "id": "A3",
+    "title": "siteObjB: B as an object of the fppf site",
+    "lean_statement": "def siteObj (S : BigFppfSite.{u}) (hk : S.Contains (Spec (.of K̄))) (B : Over (Spec (.of K̄))) [IsProper B.hom] : Σ' (hB : S.Contains B.left) (Bs : BigFppfOver S (Spec (.of K̄)) hk), (Over.post (X := S.obj hk) S.inclusion).obj Bs ≅ B\n-- plus transported GrpObj/IsAbelianVariety and IsMonHom of the iso",
+    "math_proof": "Containment comes from Stacks.PicardFunctor.contains_of_isProper. Bs is Over.mk of the site morphism lifting B.hom, through the full faithfulness of Over.post S.inclusion. The comparison isomorphism comes from S.inclusion.obj (S.obj h) ≅ B.left. Use the isomorphism rather than rfl, as the kernel-pitfall rule says.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/PicardScheme/CurvePicard/Representability.lean:45 contains_of_isProper",
+     "fullyFaithful_overPost_bigFppfInclusion (used PolarizationSeesaw.lean powerHomCurve)",
+     "StacksFrontier/AlgebraicGeometry/Topologies/Fppf.lean:110 BigFppfSite"
+    ],
+    "est_lines": 200
+   },
+   {
+    "id": "A4",
+    "title": "pointed curve map u",
+    "lean_statement": "abbrev curveToB : curveOver S hX hk f ⟶ B := Over.homMk T.incl _ * (toUnit _ ≫ Over.homMk (T.σ ≫ T.incl) _)⁻¹\ntheorem curvePowerZeroBasePoint_comp_curveToB : curvePowerZeroBasePoint S hX hk f σ hσ ≫ curveToB = 1",
+    "math_proof": "This is the definition of u = incl·(incl σ)⁻¹. Then u(σ) = incl σ · (incl σ)⁻¹ = 1 by mul_inv_cancel in the group of points.",
+    "depends_on": [
+     "A3"
+    ],
+    "library_refs": [
+     "CurvePicard/PolarizationSeesaw.lean:153 curvePowerZeroBasePoint",
+     "Mathlib GrpObj Hom group (CategoryTheory.Hom.mul_def)"
+    ],
+    "est_lines": 80
+   },
+   {
+    "id": "A5",
+    "title": "mumfordClass on X × B and its pullback formula",
+    "lean_statement": "abbrev mumfordClass (L₀ hL) : picardAt S hX hk f Bs :=\n  Stacks.QuadraticMap.cubeBilin (Stacks.CurvePower.classQ B L₀ hL)\n    (Additive.ofMul (fst (curveOver S hX hk f) B ≫ u)) (Additive.ofMul (snd (curveOver S hX hk f) B))   -- transported via A3 iso\ntheorem picardMap_mumfordClass (g : T ⟶ Bs) : picardMap S hX hk f g (mumfordClass) = cubeBilin (classQ B L₀ hL) (ofMul (fst ≫ u)) (ofMul (snd ≫ post.map g))",
+    "math_proof": "Copy polarizationClass and picardMap_polarizationClass, with the Jacobian replaced by B and abelJacobi replaced by u. The proof is schemePullbackClass_cubeBilin_classQ plus baseChangeMap_eq_lift.",
+    "depends_on": [
+     "A3",
+     "A4"
+    ],
+    "library_refs": [
+     "CurvePicard/PolarizationSeesaw.lean:164 polarizationClass, :171 picardMap_polarizationClass, :50 baseChangeMap_eq_lift",
+     "Variety/Curve/CurvePowerSumMap.lean:274 classQ, :293 schemePullbackClass_cubeBilin_classQ",
+     "Algebra/QuadraticMap/CubeRelation.lean:61 cubeBilin"
+    ],
+    "est_lines": 180
+   },
+   {
+    "id": "A6",
+    "title": "hasDegreeZero_mumfordClass",
+    "lean_statement": "theorem hasDegreeZero_mumfordClass : HasDegreeZero S hX hk f σ hσ Bs (mumfordClass L₀ hL)",
+    "math_proof": "The fibre degree is locally constant (isLocallyConstant_fibreDegree), and B is connected. At the identity point the class is cubeBilin(Q)(x, 0) = Q(x) − Q(x) − Q(0) = 0 (map_zero_of_cube), which has degree 0. This is the first half of exists_classifyingMap_polarizationClass_eq_of_points, verbatim with J replaced by B.",
+    "depends_on": [
+     "A5"
+    ],
+    "library_refs": [
+     "CurvePicard/WeilTraceSite.lean:126 (proof of hΛ block)",
+     "Algebra/QuadraticMap/CubeRelation.lean:68 map_zero_of_cube",
+     "CurvePicard/AbelJacobi.lean:69 HasDegreeZero"
+    ],
+    "est_lines": 150
+   },
+   {
+    "id": "A7",
+    "title": "phiB and isMonHom_phiB",
+    "lean_statement": "def phiB : B ⟶ (jacobianGrp S hX hk f σ hσ).X := (A3 iso).inv ≫ classifyingMap S hX hk f σ hσ Bs mumfordClass hasDegreeZero_mumfordClass\ninstance : IsMonHom phiB",
+    "math_proof": "The theorem of the cube for B (classQ_cube, from hasTheoremOfTheCube) makes cubeBilin additive in its second argument (cubeBilin_add_right). The class pulled back along μ : B⊗B → B is therefore the sum of the pullbacks along the two projections. classifyingMap_add and classifyingMap_comp turn this into (μ ≫ φ) = (fst ≫ φ)·(snd ≫ φ). The unit is handled by cubeBilin(x,0) = 0 and classifyingMap_zero.",
+    "depends_on": [
+     "A6"
+    ],
+    "library_refs": [
+     "Variety/Curve/CurvePowerSumMap.lean:307 classQ_cube",
+     "Algebra/QuadraticMap/CubeRelation.lean:98 cubeBilin_add_right",
+     "CurvePicard/AbelJacobi.lean:73 classifyingMap, :131 classifyingMap_add, :170 classifyingMap_comp",
+     "CurvePicard/SeesawPoints.lean:51 classifyingMap_zero",
+     "Cube/TheoremOfTheCube.lean:575 hasTheoremOfTheCube",
+     "CurvePicard/DegreeZeroSubgroup.lean:74 isMonHom_of_representableBy (pattern)"
+    ],
+    "est_lines": 300
+   },
+   {
+    "id": "A8",
+    "title": "Λ is invariant under constant shifts of the curve map",
+    "lean_statement": "theorem classifyingMap_cubeBilin_const (c : 𝟙_ _ ⟶ B) (v : curveOver ⟶ B) (T) (y : T ⟶ B) :\n  classifyingMap … (cubeBilin (classQ B L₀ hL) (ofMul (fst ≫ (v * (toUnit _ ≫ c)))) (ofMul (snd ≫ y))) _ = classifyingMap … (cubeBilin (classQ B L₀ hL) (ofMul (fst ≫ v)) (ofMul (snd ≫ y))) _",
+    "math_proof": "cubeBilin_add_left splits off cubeBilin(Q)(const c, y∘pr_T). That term is pulled back from T, because the morphism factors through T. Classes pulled back from the base have zero classifying map (classifyingMap_eq_classifyingMap_iff together with schemePullbackClass). The same statement lets incl be used in place of u.",
+    "depends_on": [
+     "A5"
+    ],
+    "library_refs": [
+     "Algebra/QuadraticMap/CubeRelation.lean:75 cubeBilin_add_left",
+     "CurvePicard/AbelJacobi.lean:142 classifyingMap_eq_classifyingMap_iff"
+    ],
+    "est_lines": 150
+   },
+   {
+    "id": "A9",
+    "title": "adjunction: deg(incl^*L₀) = 2",
+    "lean_statement": "theorem invertibleCurveDegree_incl_pullback : invertibleCurveDegree (AlgebraicClosure K) (T.incl ≫ B.hom) _ ((Scheme.Modules.pullback T.incl).obj L₀) = 2",
+    "math_proof": "The conormal sequence of the closed immersion X = Z(s₀) ⊂ B is 0 → I/I² → Ω_B|_X → Ω_X → 0, with I/I² ≅ L₀⁻¹|_X because s₀ is a regular section. Ω_B is free, and has rank 2 once dim B = 2. Degrees are additive in short exact sequences of vector bundles on a curve (Euler characteristic plus curve RR), so deg Ω_X = deg L₀|_X. Finally deg Ω_X = 2g − 2 = 2. The value dim B = 2 comes from X being a Cartier divisor in the integral B (Krull). If that is hard, drop it: with free Ω_B of rank r, det gives deg Ω_X = deg L₀|_X once one shows r = 2.",
+    "depends_on": [
+     "A1"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Curves/DifferentialsDegreeGenus.lean:71 invertibleCurveDegree_relativeDifferentials_eq_two_mul_genus_sub_two",
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/Differentials.lean:233 exists_free_iso_relativeDifferentials_of_field",
+     "StacksFrontier/AlgebraicGeometry/ConormalSequenceRight, ConormalSequenceSplit, ConormalSheaf (conormal sequence)",
+     "CurveTensorEuler / CurveDegree* (degree additivity; verify SES additivity, may be partly absent)"
+    ],
+    "est_lines": 700
+   },
+   {
+    "id": "A10",
+    "title": "difference-map divisor on X × X",
+    "lean_statement": "-- D := lift fst snd ≫ (incl·(u)⁻¹) : curveOver ⊗ curveOver ⟶ B\ntheorem exists_classQ_differenceMap : ∃ N : Stacks.Picard.ofScheme X, classQ B L₀ hL (ofMul (fst ≫ Over.homMk T.incl _ * (snd ≫ u)⁻¹)) = diagCurveP + constCurveP' + schemePullbackClass (fst).left N  -- on X×X, as a family over the first factor",
+    "math_proof": "The section D^*s₀ vanishes on Δ, because D∘diag = const(incl σ) factors through incl, and on X×{σ}, because D∘(id,σ) = incl. Both are relative effective Cartier divisors of degree 1 over the first factor (sections of pr₁), so D^*L₀ − O(Δ) − O(X×σ) has a regular section after dividing out. Its fibre degree is 2 − 1 − 1 = 0 by A9. A degree-0 invertible sheaf with a nonzero section on an integral proper curve is trivial. The seesaw at points then makes it a pullback from the first factor. Vertical components (fibres {x₀}×X inside the zero scheme) are absorbed into N. The ideal arithmetic I_Z ⊆ I_Δ·I_H uses the transversality of Δ and H at (σ,σ).",
+    "depends_on": [
+     "A1",
+     "A4",
+     "A9"
+    ],
+    "library_refs": [
+     "CurvePicard/SeesawPoints.lean:68 exists_eq_schemePullbackClass_of_points",
+     "CurvePicard/ThetaPolarization.lean:327 diagCurveP, :331 constCurveP",
+     "CurvePicard/SectionDivisor.lean:114 isRelativeEffectiveCartierDivisor_zeroScheme",
+     "Cube/SeesawClosed.lean:128 nonempty_iso_unit_iff_nontrivial_sections"
+    ],
+    "est_lines": 1000
+   },
+   {
+    "id": "A11",
+    "title": "Riemann identity φ_B ∘ u = −aj",
+    "lean_statement": "theorem curveToB_comp_phiB : u ≫ phiB = (abelJacobi S hX hk f σ hσ)⁻¹",
+    "math_proof": "By A5, u ≫ φ_B classifies picardMap along u of Λ = cubeBilin(Q)(u∘pr₁, u∘pr₂) on X×X. Write D = incl∘pr₁ · (u∘pr₂)⁻¹. By A8 and cubeBilin_zsmul (B_Q(a, −b) = −B_Q(a,b)), Λ restricted to X×X equals −[Q(D)] modulo base-pullbacks. By A10, Q(D) = [Δ] + [X×σ] + pr₁^*N. The classifying map of Δ minus the constant section is abelJacobi; that is the definition of aj via diagCurveP − constCurveP in AbelJacobi/ThetaPolarization. Hence u ≫ φ_B = aj⁻¹. Check equality at k̄-points with overHom_ext_of_points, or directly through classifyingMap_comp.",
+    "depends_on": [
+     "A7",
+     "A8",
+     "A10"
+    ],
+    "library_refs": [
+     "Algebra/QuadraticMap/CubeRelation.lean:103 cubeBilin_zsmul",
+     "CurvePicard/ThetaPolarization.lean:336 exists_picardMap_thetaFamily_sub (diag − const ↦ aj pattern)",
+     "CurvePicard/AbelJacobi.lean (abelJacobi, classifyingMap_comp)",
+     "Variety/RationalPointsHomExt.lean:34 overHom_ext_of_points"
+    ],
+    "est_lines": 400
+   },
+   {
+    "id": "A12",
+    "title": "Frobenius compatibility",
+    "lean_statement": "theorem πB_comp_phiB (hψ : IsTwist πB ψ) (h : Ψ ≫ T.incl = T.incl ≫ ψ.hom) : πB ≫ phiB = phiB ≫ jacobianFrobenius S hX hk f (ringChar K) (Jac.JacSite.specIsInChar (k := K)) (cardExp K) Ψ hΨ σ hσ",
+    "math_proof": "By Yoneda and jacobianHomAddEquiv_comp_jacobianFrobenius, it is enough to compare (1×π)^*Λ with Θ^*Λ, where Θ = Ψ × F_B is twistedBaseChangeMap. Every term of Λ has the form Q(m∘(v×w)). Use πB ≫ ψ = F_B (IsTwist.π_ψ), the commutation of F with all morphisms (FX_nat), and incl∘Ψ = ψ∘incl. Together these give m∘(incl∘Ψ × F_B) = ψ∘m∘(incl × π). Then A2 (ψ^*L₀ ≅ L₀) yields Θ^*Q = (1×π)^*Q termwise. A8 removes the difference between u and incl, since Ψ does not fix σ. Kernel pitfall: state the termwise identity as a generic lemma over variables and pass partial applications, never lambdas.",
+    "depends_on": [
+     "A2",
+     "A7",
+     "A8"
+    ],
+    "library_refs": [
+     "CurvePicard/JacobianFrobenius.lean:86 twistedBaseChangeMap, :147 twistedPicardMap, :373 jacobianFrobenius, jacobianHomAddEquiv_comp_jacobianFrobenius",
+     "RamanujanWeil/Arith/DeuringG7ThetaJTwist.lean:43 IsTwist (π_ψ, base)",
+     "RamanujanWeil/Arith/DeuringDescent.lean:86 FX, FX_nat",
+     "RamanujanWeil/Arith/C3FrobStable.lean translate_comp_twist usage"
+    ],
+    "est_lines": 800
+   },
+   {
+    "id": "A13a",
+    "title": "Abel sum on X×X is surjective on k̄-points",
+    "lean_statement": "theorem surjective_sumAbel : ∀ j : 𝟙_ _ ⟶ (jacobianGrp S hX hk f σ hσ).X, ∃ x y : 𝟙_ _ ⟶ curveOver S hX hk f, j = (x ≫ aj) * (y ≫ aj)  -- genus = 2",
+    "math_proof": "For g = 2 the Abel map Hilb² → Pic² is surjective (exists_surjective_abelMap_genus). k̄-points of Hilb² are effective degree-2 divisors, and over an algebraically closed field these are x + y. Translate by 2[σ].",
+    "depends_on": [],
+    "library_refs": [
+     "CurvePicard/DegreeComponentProper.lean:165 exists_surjective_abelMap_genus",
+     "Jacobian/FamilyOfRationalPoints.lean, Jacobian/FieldTranslates.lean (k-points of Hilb)",
+     "CurvePicard/RationalPoints.lean:126 exists_comp_picardDegreeComponentι_iff_picardDegree"
+    ],
+    "est_lines": 300
+   },
+   {
+    "id": "A13b",
+    "title": "K(J) = K(X×X)^{swap} via Σ_aj (ABSENT core)",
+    "lean_statement": "theorem functionFieldMap_sumAbel_range : (functionFieldMap Σ_aj.left).fieldRange = fixedField (swap action on (X⊗X).left.functionField)",
+    "math_proof": "Hilb²(X) → J is birational (isBirational_abelMorphismDegree, for d = g = 2 after translating Pic² to J). The map X×X → Hilb², (x,y) ↦ x + y, is finite, flat and surjective of degree 2, and invariant under swap. So K(Hilb²) = K(X×X)^{S₂}: Galois theory of the free-generic S₂ action plus degree 2. Identifying X² → Hilb² with the symmetric quotient is ABSENT from the library. Also confirm that the claims hex/hun in AbelBirational.lean:206 are discharged unconditionally; PicardOfCurve.lean:262 consumes them as hypotheses, and AbelBundleExistsUnconditional suggests they are.",
+    "depends_on": [
+     "A13a"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/PicardScheme/Jacobian/AbelBirational.lean:206 isBirational_abelMorphismDegree (conditional args)",
+     "Jacobian/AbelBundleExistsUnconditional.lean:34",
+     "Jacobian/HilbertChart*.lean",
+     "Mathlib FieldTheory.Galois / IntermediateField.fixedField"
+    ],
+    "est_lines": 1200
+   },
+   {
+    "id": "A14",
+    "title": "Σ_u dominant and swap-invariant",
+    "lean_statement": "theorem isDominant_sumU : IsDominant ((lift fst snd ≫ (fst ≫ u) * (snd ≫ u)).left) ∧ (functionFieldMap _).fieldRange ≤ fixedField swap",
+    "math_proof": "By A11, φ_B ∘ Σ_u = −Σ_aj, which is surjective (A13a). Let Y be the closed image of Σ_u (X×X is proper). φ_B maps Y onto J, so dim Y ≥ 2 = dim B, hence Y = B. This needs dim(image) ≤ dim(source) for finite-type morphisms, which may be partly ABSENT. Alternatively use transcendence degrees of residue fields. Swap invariance is Σ_u ∘ swap = Σ_u, from commutativity of B.",
+    "depends_on": [
+     "A11",
+     "A13a"
+    ],
+    "library_refs": [
+     "CurvePicard/JacobianDimension.lean:36 exists_jacobian_data_abelianVarietyDimension_eq_genus",
+     "CurvePicard/WeilTraceSite.lean:45 abelianVarietyDimension_jacobian",
+     "Mathlib topologicalKrullDim API (image bound: verify)"
+    ],
+    "est_lines": 400
+   },
+   {
+    "id": "A15",
+    "title": "φ_B is birational",
+    "lean_statement": "theorem isBirational_phiB : IsBirational phiB.left  -- equivalently Function.Bijective (functionFieldMap phiB.left)",
+    "math_proof": "There is a tower K(J) → K(B) → K(X×X): the composite is −Σ_aj, and Σ_u is dominant (A14). Its image lies inside K(X×X)^{swap} = K(J) (A13b, A14). So K(J) ⊆ K(B) ⊆ K(J), and since the field maps are injective, K(B) ≅ K(J).",
+    "depends_on": [
+     "A11",
+     "A13b",
+     "A14"
+    ],
+    "library_refs": [
+     "StacksFrontier BirationalDenseOpenIso/Basic.lean:57 (IsBirational API)",
+     "functionFieldMap (used RamanujanWeil/Arith/G2FixedModelBase.lean:200-230)"
+    ],
+    "est_lines": 250
+   },
+   {
+    "id": "A16",
+    "title": "a birational homomorphism of abelian varieties is an isomorphism",
+    "lean_statement": "theorem isIso_of_isBirational_of_isMonHom {A A' : Over (Spec (.of k))} [GrpObj A] [GrpObj A'] [IsAbelianVariety k A] [IsAbelianVariety k A'] [IsAlgClosed k] (φ : A ⟶ A') [IsMonHom φ] (hb : IsBirational φ.left) (hs : Surjective φ.left) : IsIso φ",
+    "math_proof": "Since φ is proper, hence closed, there is a dense open W ⊆ A' with φ|_W an isomorphism (Tag 0BAC). For a ∈ A(k̄), φ∘t_a = t_{φa}∘φ, so φ is an isomorphism over t_{φa}(W). φ is surjective on k̄-points, so these translates cover A' (closed points are dense and the translates are open). An isomorphism locally on the target is an isomorphism (IsZariskiLocalAtTarget for isomorphisms).",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/BirationalDenseOpenIso/Basic.lean:119 exists_dense_open_isIso_morphismRestrict_of_isClosedMap",
+     "RamanujanWeil/Arith/C3FrobStable.lean G6.translate (translations)",
+     "Mathlib MorphismProperty isomorphisms IsZariskiLocalAtTarget"
+    ],
+    "est_lines": 350
+   },
+   {
+    "id": "A17",
+    "title": "φ_B surjective",
+    "lean_statement": "theorem surjective_phiB : Surjective phiB.left",
+    "math_proof": "The image of φ_B is closed, since B is proper. It contains −(aj x + aj y) for all x, y by A11 and IsMonHom, hence every k̄-point by A13a. k̄-points are dense in J (finite type over an algebraically closed field), so the image is J.",
+    "depends_on": [
+     "A11",
+     "A13a"
+    ],
+    "library_refs": [
+     "Variety/RationalPointsHomExt.lean (closed-point density pattern)",
+     "CurvePicard/AbelJacobi.lean"
+    ],
+    "est_lines": 120
+   },
+   {
+    "id": "A18",
+    "title": "inverse of a mon-hom iso is a mon-hom",
+    "lean_statement": "instance {M N : Over S} [MonObj M] [MonObj N] (e : M ≅ N) [IsMonHom e.hom] : IsMonHom e.inv",
+    "math_proof": "Standard: invert the unit and multiplication squares using e.hom ≫ e.inv = 𝟙. It may already be in Mathlib (Mon iso lifting); check with exact?.",
+    "depends_on": [],
+    "library_refs": [
+     ".lake/packages/mathlib/Mathlib/CategoryTheory/Monoidal/Mon_.lean (IsMonHom)"
+    ],
+    "est_lines": 30
+   },
+   {
+    "id": "A19",
+    "title": "assembly: thetaAlbanese",
+    "lean_statement": "theorem thetaAlbanese : ThetaAlbanese K := by\n  intro B _ _ πB _ ψ hψ T Ψ hΨi h S hX hk f hf _ _ _ _ _ _\n  -- obtain L₀ s₀ (A1), Bs (A3); φ := phiB; haveI := isIso_of_isBirational_of_isMonHom φ (A15) (A17)\n  exact ⟨(asIso φ).symm (transported), A18, by rw-from A12⟩",
+    "math_proof": "e := inverse of φ_B (A16, A15, A17), IsMonHom by A18. The Frobenius equation e ≫ πB = F_Ψ ≫ e is equivalent to πB ≫ φ = φ ≫ F_Ψ (A12) after composing with φ on both sides. The hf : S.inclusion.map f = T.incl ≫ B.hom rewriting is the same as in IsJacobianOf's binders.",
+    "depends_on": [
+     "A7",
+     "A12",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A3"
+    ],
+    "library_refs": [
+     "RamanujanWeil/Arith/DeuringG7PrincipalFinModel.lean:53 IsJacobianOf",
+     "RamanujanWeil/Arith/DeuringG7ThetaJ.lean:147 ThetaAlbanese"
+    ],
+    "est_lines": 200
+   }
+  ],
+  "risks": [
+   "Two leaves need theory that does not exist yet. A13b needs the identification K(Hilb²X) = K(X×X)^{S₂} (X² → Sym² = Hilb²), and it is the single biggest risk, about 1.2k lines or more. A14 needs dim(image) ≤ dim(source). The doc's 'degree one via Albanese' risk now sits in A13b. Fallback for A13b: count a generic fibre of Σ_aj (h⁰(D) = 1 for a non-canonical D of degree 2) and add generic étaleness, which needs tangent and differential theory that is also absent.",
+   "isBirational_abelMorphismDegree (AbelBirational.lean:206) takes hexists/huniq hypotheses, which PicardOfCurve.lean:262 supplies as claims. Before relying on it, confirm that the unconditional versions (AbelBundleExistsUnconditional) discharge them for d = g = 2.",
+   "A9 (adjunction) assumes degree is additive in short exact sequences of vector bundles on a curve, and that I/I² ≅ L₀⁻¹|_X for a regular section. Both need verifying, and the determinant/rank-2 step may need dim B = 2, which needs Krull dimension for Cartier divisors. If A9 fails, A10 cannot pin the residual divisor.",
+   "Kernel/elaborator blowups. A3 (B as a site object versus B itself), A5/A12 (cubeBilin of classQ through Over.post and baseChangeMap) and A12 (ψ is not over K̄; Θ_T = Ψ × F_T) are exactly where the two-spelling pitfall occurs. Prove generic lemmas over variables, substitute, and pass partial applications.",
+   "The ThetaAlbanese hypotheses give only h⁰(L) = 1, ampleness and a smooth genus-2 X, not L² = 2. The plan avoids L² by using adjunction (A9). The prop also never states dim B = 2, so A9 and A14 must derive it, or B's dimension must be added to the interface (C2ThetaPsi could pass it).",
+   "A10's ideal arithmetic (removing Δ and X×{σ}, which are transversal at (σ,σ)) is regular-surface commutative algebra that the library may not package; it could add 300–500 lines.",
+   "IsJacobianOf quantifies over every site S and every f with S.inclusion.map f = s. Every construction must be uniform in S. Use contains_of_isProper so that B, X×X and X×B all lie in S."
+  ]
+ },
+ "dichotomy": {
+  "target": "RamanujanWeil.Arith.Deuring.Geom.G7.ThetaJ.ThetaDichotomyΨ (RamanujanWeil/Arith/C2ThetaPsi.lean:53), via a restated variant ThetaDichotomyΨP that additionally carries the pullback datum f^*L ≅ M ⊠ M' (deg M = deg M' = N) and rank f = N², which C19Final already constructs internally (eN : Q.q^*N ≅ externalTensorProduct S.J.hom S'.J.hom LD.L LD₁.L).",
+  "plan_summary": "I read the definitions and searched the Stacks and Mathlib library with grep. I compiled nothing.\n\nThe Prop as stated is too weak for the concrete route, for two reasons:\n(1) An arbitrary L with h⁰ = 1 gives L·L = 2 only with χ(O_B) = 0 or vanishing theory, and both are absent.\n(2) Ruling out a P¹ inside B needs a dual isogeny g with f ≫ g = [M].\n\nSo leaf I0 restates the interface. PrincipallyPolarizedTwP is renamed to carry the extra data. The new ThetaDichotomyΨP also takes:\n- N with rank f.left = N²;\n- invertible M on E and M' on E' of curve degree N, with f^*L ≅ externalTensorProduct E.hom E'.hom M M';\n- g : B ⟶ E ⊗ E' with IsMonHom g and f ≫ g = [N].\n\nAll of this is already available at the call site. C19 has eN, LD and LD₁ (divisors DJ of degree N = ℓ^{n+1}). DeuringG7LevelSect has natCard_Γ (|Γ| = N²). The Glue structure has the rank and Glue.univ, which gives g because Γ ⊆ A[N].\n\nKey simplification: χ(O_B) is never needed. Serre duality with ω_B ≅ O gives χ(M⁻¹) = χ(M). Together with bilinearity and the 0BEP formula this gives 2(χ(M) − χ(O)) = M·M for every M. Hence:\n- M·M is even for every invertible M;\n- χ(O_D) = −D²/2 for every effective Cartier D;\n- χ(O_Θ) = −1, so genus(Θ) = 2 once Θ is integral.\n\nL·L = 2 then follows from the pullback datum, by Künneth plus curve Riemann–Roch on E×E' (gives 2N²) and Tag 0BET, (f^*L)² = N²·L².\n\nCase split by Tags 0BES, 0BEU and 0BEV: the sum of m_W·(L·W) over the components W of Θ is 2, with every L·W > 0. That leaves three cases:\n- (a) Θ integral. Reducedness comes from the Cohen–Macaulay property. genus Θ = 2. The normalization has genus 0, 1 or 2:\n  - genus 0 is impossible, because P¹ → B is constant (through g and genus);\n  - genus 1 is impossible: Θ would be a translate of an elliptic subgroup, and then L·t_x^*L = 0 ≠ 2 = L·L by numerical invariance of translates;\n  - genus 2 means Θ is smooth (Tag 0CE4 equality case), so it is packaged as ThetaCurveGeom plus IsThetaCurveΨ, using the same L and t, with b = 1.\n- (b) Θ = 2C. This is impossible: 1 = L·C = O(C)·Θ = 2·(O(C)·C).\n- (c) Θ = C₁ + C₂ with L·C_i = 1. Parity plus C² ≥ 0 give C_i² = 0 and C₁·C₂ = 1. Each C_i is a smooth genus-1 curve, so an elliptic subgroup after translation. The addition map C₁ ⊗ C₂ → B is a homomorphism with trivial kernel scheme, hence an isomorphism.\n\nLeaves with no dependencies that can be built now from existing material: A1, A5, P1, P2, G2, N1, H2. A2 (Serre duality) is the main early risk. Total estimate is about 10–17k lines, in line with the doc's 9–15k figure.",
+  "leaves": [
+   {
+    "id": "I0",
+    "title": "Restated interface ThetaDichotomyΨP + strengthened LevelSectionDescentTwP + rewired chain",
+    "lean_statement": "def PrincipallyPolarizedTwP (B : Over (Spec (.of (AlgebraicClosure K)))) [GrpObj B] (πB : B ⟶ B) (E E' : Over _) (f : E ⊗ E' ⟶ B) (N : ℕ) : Prop := letI : B.left.Over _ := ⟨B.hom⟩; ∃ (L : B.left.Modules) (_ : Stacks.Ample.IsInvertibleModule B.left L), Stacks.Ample.IsAmple B.left L ∧ (letI := ...globalSectionsModule (AlgebraicClosure K) B.left L; Module.finrank _ Γ(L, ⊤) = 1) ∧ (∀ ψ, IsTwist πB ψ → ∃ c : Pt B, Nonempty ((Scheme.Modules.pullback ψ.hom).obj L ≅ (Scheme.Modules.pullback (LevelDescent.transl c).left).obj L)) ∧ ∃ (M : E.left.Modules) (M' : E'.left.Modules) [IsInvertible M] [IsInvertible M'], invertibleCurveDegree E.hom M = N ∧ invertibleCurveDegree E'.hom M' = N ∧ Nonempty ((Scheme.Modules.pullback f.left).obj L ≅ externalTensorProduct E.hom E'.hom M M').\ndef ThetaDichotomyΨP : Prop := ∀ B [GrpObj B] [IsAbelianVariety _ B] πB [IsMonHom πB] E E' [...] , dim E = 1 → dim E' = 1 → ∀ (f : E ⊗ E' ⟶ B) (N : ℕ), 0 < N → IsMonHom f → Surjective f.left → Stacks.Morphisms.IsFiniteLocallyFreeOfRank f.left (N^2) → (∃ g : B ⟶ E ⊗ E', IsMonHom g ∧ f ≫ g = zpow-map (N:ℤ)) → PrincipallyPolarizedTwP B πB E E' f N → (same conclusion as ThetaDichotomyΨ).\nPlus: LevelSectionDescentTwP (C19 variant producing PrincipallyPolarizedTwP (G n).B … (G n).q (ℓ^(n+1))), thetaJacobianModelΨ_of_gapsP, deligneBound_of_threeP.",
+    "math_proof": "The pullback datum comes from C19. G.q = Q.q ≫ e.hom, so G.q^*(e.inv^*N) ≅ Q.q^*N ≅ LD.L ⊠ LD₁.L by eN. deg LD.L = deg DJ W S N = N, since DJ is the pullback of N·O. The rank is Glue.rank with natCard_Γ, natCard_tor and dim_J, giving |Γ| = N². g comes from Glue.univ applied to [N] on E⊗E', which kills Γ ⊆ A[N].",
+    "depends_on": [],
+    "library_refs": [
+     "RamanujanWeil/Arith/C19Final.lean (levelSectionDescentTw_proved: eN, LD, LD₁, exists_iso_glue')",
+     "RamanujanWeil/Arith/DeuringG7Tate.lean:103 (Glue.rank/univ)",
+     "RamanujanWeil/Arith/DeuringG7LevelSect.lean:215 (natCard_Γ, natCard_tor, JacSite.dim_J)",
+     "RamanujanWeil/Arith/B8JTheta.lean:39 (DJ)",
+     "RamanujanWeil/Arith/B4Line.lean:27 (LineWithDivisor)",
+     "RamanujanWeil/Arith/C2ThetaPsi.lean (thetaJacobianModelΨ_of_gaps)",
+     "RamanujanWeil/Arith/C3FrobStable.lean:130 (deligneBound_of_three)"
+    ],
+    "est_lines": 600
+   },
+   {
+    "id": "A1",
+    "title": "Abelian surface: smooth of rel. dim 2, ω_B ≅ 𝒪_B",
+    "lean_statement": "theorem omega_trivial (B) [GrpObj B] [IsAbelianVariety K̄ B] (h2 : abelianVarietyDimension B = 2) : SmoothOfRelativeDimension 2 B.hom ∧ Nonempty (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials B.hom) 2 ≅ SheafOfModules.unit B.left.ringCatSheaf) ∧ Nonempty (relativeDualizingModule B.hom _ _ ≅ SheafOfModules.unit _)",
+    "math_proof": "A group scheme over a perfect field that is geometrically reduced is smooth. Its Ω is free (Tag 047I) of rank equal to the relative dimension, which is 2. ∧² of a free rank-2 module is 𝒪. Tag 0FVV(7) gives ω ≅ ∧²Ω.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/OverField/AbelianVarietyEquivalentDefinitions.lean:218 smooth_of_isAbelianVariety",
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/Differentials.lean:233 exists_free_iso_relativeDifferentials_of_field",
+     "StacksFrontier/AlgebraicGeometry/Duality/ProperOverField/SmoothDualizingModule.lean:~85 nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of_smooth"
+    ],
+    "est_lines": 400
+   },
+   {
+    "id": "A2",
+    "title": "Serre duality symmetry χ(M⁻¹) = χ(M) on B",
+    "lean_statement": "theorem chi_inv_eq (B …) (M : B.left.Modules) [IsInvertible M] : eulerCharacteristic K̄ B.hom (dual M) = eulerCharacteristic K̄ B.hom M",
+    "math_proof": "B is regular, hence Cohen–Macaulay and equidimensional of dimension 2. Tag 0FW0 gives Hⁱ(ω⊗M^∨) ≅ H^{2−i}(M)^∨, and ω ≅ 𝒪 by A1. Taking alternating sums of dimensions gives the claim.",
+    "depends_on": [
+     "A1"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Duality/ProperOverField/SerreDualityLocallyFree.lean:371 bijective_serrePairing (serrePairing_isPerfPair)",
+     "StacksFrontier/AlgebraicGeometry/Duality/ProperOverField/DualizingModule.lean",
+     "StacksFrontier/AlgebraicGeometry/Divisors/InvertibleDual"
+    ],
+    "est_lines": 700
+   },
+   {
+    "id": "A3",
+    "title": "χ quadratic: 2(χ(M) − χ(𝒪)) = M·M, hence M·M even",
+    "lean_statement": "theorem two_mul_chi_sub (M) [IsInvertible M] : 2 * (χ(M) - χ(𝒪_B)) = intersectionNumber K̄ B.hom (𝟙 _) 2 hdim ![M, M]\ncorollary even_selfIntersection : Even (intersectionNumber … ![M, M])",
+    "math_proof": "Tag 0BEP with (M, M⁻¹): M·M⁻¹ = 2χ(𝒪) − χ(M) − χ(M⁻¹). Bilinearity of picardIntersection gives M·M⁻¹ = −M·M. A2 gives χ(M⁻¹) = χ(M).",
+    "depends_on": [
+     "A2"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/SurfaceEulerCharacteristic.lean:77 intersectionNumber_two_eq_eulerCharacteristic",
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/PicardForm.lean:145 picardIntersection, :57 intersectionNumber_eq_of_forall_iso"
+    ],
+    "est_lines": 250
+   },
+   {
+    "id": "A4",
+    "title": "χ(𝒪_D) = −D²/2 for an effective Cartier divisor D = Z(s) on B",
+    "lean_statement": "theorem chi_zeroScheme (M) [IsInvertible M] (s : Γ(M, ⊤)) (hs : regular) : 2 * eulerCharacteristic K̄ ((zeroScheme B.left M s).subschemeι ≫ B.hom) 𝒪 = - intersectionNumber … ![M, M]",
+    "math_proof": "From 0 → M⁻¹ → 𝒪_B → 𝒪_D → 0 (Tag 0C6K), additivity of χ gives χ(𝒪_D) = χ(𝒪) − χ(M⁻¹). This equals χ(𝒪) − χ(M) by A2, which is −M²/2 by A3. Cohomology along a closed immersion is unchanged.",
+    "depends_on": [
+     "A2",
+     "A3"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/RegularSectionSequence/Basic.lean:285 shortExact_restrictionUnit_zeroScheme",
+     "StacksFrontier/AlgebraicGeometry/Divisors/RegularSectionSequence.lean:121",
+     "StacksFrontier/AlgebraicGeometry/EulerCharAdditivity",
+     "StacksFrontier/AlgebraicGeometry/ClosedImmersionEuler"
+    ],
+    "est_lines": 400
+   },
+   {
+    "id": "A5",
+    "title": "Z(t) is an effective Cartier divisor of dim ≤ 1, nonempty when L·L ≠ 0; (L·L) = (L·Θ)",
+    "lean_statement": "theorem theta_basic (L) [IsInvertible L] (t : Γ(L, ⊤)) (ht : t ≠ 0) : IsEffectiveCartierDivisor (zeroScheme B.left L t) ∧ topologicalKrullDim Θ ≤ 1 ∧ intersectionNumber … 𝟙 2 ![L, L] = intersectionNumber … Θ.subschemeι 1 ![L]",
+    "math_proof": "On an integral scheme a nonzero section of an invertible sheaf is regular, since 𝒪_B has no zero divisors. Tag 0BEU applies with L|_B ≅ 𝒪(Θ). The dimension drop is the Positivity lemma. If Θ were empty the right side would be 0.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Divisors/RegularSectionAssociatedPoints.lean:255",
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/DivisorIntersectionProper.lean:142 intersectionNumber_eq_of_isEffectiveCartierDivisor'",
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/Positivity.lean:58 topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor"
+    ],
+    "est_lines": 300
+   },
+   {
+    "id": "P1",
+    "title": "Self-intersection of an external tensor on a product of curves: (M ⊠ M')² = 2·deg M·deg M'",
+    "lean_statement": "theorem selfInt_externalTensor (E E' proper smooth curves over K̄) (M M') [IsInvertible M] [IsInvertible M'] : intersectionNumber K̄ (pullback.fst E.hom E'.hom ≫ E.hom) (𝟙 _) 2 hdim ![externalTensorProduct E.hom E'.hom M M', same] = 2 * invertibleCurveDegree E.hom M * invertibleCurveDegree E'.hom M'",
+    "math_proof": "By 0BEP, (M⊠M')² = χ(M²⊠M'²) − 2χ(M⊠M') + χ(𝒪⊠𝒪). Künneth gives χ(F⊠G) = χ(F)χ(G). Curve Riemann–Roch gives χ(M^a) = a·d + c. Expanding, (2d+c)(2d'+c') − 2(d+c)(d'+c') + cc' = 2dd'. This needs (M⊠M')^{⊗2} ≅ M^{⊗2}⊠M'^{⊗2}. Watch the kernel pitfall: E⊗E' left vs pullback E.hom E'.hom. State the lemma on `pullback` and transport.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/SurfaceEulerCharacteristic.lean:77",
+     "StacksFrontier/AlgebraicGeometry/Varieties/KunnethUnconditional.lean:341 nonempty_kunnethIso_of_quasiSeparated",
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusCurve/RiemannRoch.lean:111 eulerCharacteristic_eq_invertibleCurveDegree_add_genus",
+     "RamanujanWeil/Arith/KunnethSections.lean:54 externalTensor_eq_externalTensorProduct",
+     "StacksFrontier/AlgebraicGeometry/ExternalTensorPullback"
+    ],
+    "est_lines": 800
+   },
+   {
+    "id": "P2",
+    "title": "Degree formula for the isogeny: (f^*L)² = deg f · L²",
+    "lean_statement": "theorem selfInt_pullback (f : A ⟶ B) [Surjective f.left] [IsFiniteLocallyFreeOfRank f.left d] (L) : intersectionNumber K̄ A.hom (𝟙 _) 2 _ ![f^*L, f^*L] = d * intersectionNumber K̄ B.hom (𝟙 _) 2 _ ![L, L]",
+    "math_proof": "Apply Tag 0BET with i = 𝟙. The image of a surjective f is B, of dimension 2, and toImage is identified with f.left. degreeOver f.left = d by eq_degreeOver_of_isFiniteLocallyFreeOfRank.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/Pullback.lean:698 intersectionNumber_pullback_eq_degreeOver_mul",
+     "Stacks.Morphisms.eq_degreeOver_of_isFiniteLocallyFreeOfRank (used in RamanujanWeil/Arith/DeuringG6ConstRank.lean:105)"
+    ],
+    "est_lines": 300
+   },
+   {
+    "id": "P3",
+    "title": "L·L = 2",
+    "lean_statement": "theorem L_sq_eq_two (hyps of I0) : intersectionNumber K̄ B.hom (𝟙 _) 2 _ ![L, L] = 2",
+    "math_proof": "By P2, N²·L² = (f^*L)². By iso-invariance this equals (M⊠M')², which is 2N² by P1. Cancel N² > 0.",
+    "depends_on": [
+     "I0",
+     "P1",
+     "P2"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/PicardForm.lean:57 intersectionNumber_eq_of_forall_iso"
+    ],
+    "est_lines": 150
+   },
+   {
+    "id": "G1",
+    "title": "Component trichotomy for Θ",
+    "lean_statement": "theorem theta_trichotomy : (∃ W, components = {W} ∧ mult W = 1 ∧ L·W = 2) ∨ (∃ W, components = {W} ∧ mult W = 2 ∧ L·W = 1) ∨ (∃ W₁ ≠ W₂, components = {W₁, W₂} ∧ mult = 1 ∧ L·W_i = 1), where components : TopDimIntegralSubscheme ((pushforward Θ.subschemeι).obj (unitModule Θ)) and mult = Stacks.Chow.sheafMultiplicity",
+    "math_proof": "By A5 and P3, 2 = L·Θ. By Tag 0BES this is the sum of m_W·(L·W) over the top-dimensional components W. Each m_W ≥ 1, and L·W > 0 by Tag 0BEV since L is ample (bridge Stacks.Ample.IsAmple → Scheme.Modules.IsAmple). Enumerate the positive-integer solutions.",
+    "depends_on": [
+     "A5",
+     "P3"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/Components.lean:118 intersectionNumber_eq_sum_topDimComponents",
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/Positivity.lean:275 intersectionNumber_pos",
+     "StacksFrontier/AlgebraicGeometry/AmplePredicateBridge"
+    ],
+    "est_lines": 600
+   },
+   {
+    "id": "G2",
+    "title": "Integral curves in B are effective Cartier (B locally factorial)",
+    "lean_statement": "theorem curve_cartier (C : B.left.IdealSheafData) [IsIntegral C.subscheme] (hdim : topologicalKrullDim C.subscheme = 1) : ∃ (M : B.left.Modules) (_ : IsInvertible M) (s : Γ(M, ⊤)), zeroScheme B.left M s = C",
+    "math_proof": "Smooth local rings are UFDs. A height-one prime in a UFD is principal, so C is effective Cartier. Take M = 𝒪(C) with its canonical section.",
+    "depends_on": [
+     "A1"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/OverField/AmpleSmoothIrreducible.lean:125 uniqueFactorizationMonoid_stalk_of_smooth",
+     "StacksFrontier/AlgebraicGeometry/Divisors/EffectiveCartier/CodimensionOne.lean:175 isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid",
+     "StacksFrontier/AlgebraicGeometry/Divisors/CanonicalSectionZeroScheme.lean",
+     "StacksFrontier/AlgebraicGeometry/Divisors/DivisorInvertibleSheaf.lean"
+    ],
+    "est_lines": 450
+   },
+   {
+    "id": "G3",
+    "title": "Multiplicity-2 case impossible",
+    "lean_statement": "theorem not_double (h : components = {W} ∧ mult W = 2 ∧ L·W = 1) : False",
+    "math_proof": "Let O(W) come from G2. By Tag 0BEU twice and symmetry (intersectionNumber_comp_perm), O(W)·Θ = L·O(W) = L·W = 1. By Tag 0BES on Θ with the module O(W), O(W)·Θ = 2·(O(W)·W). So 1 is even, a contradiction.",
+    "depends_on": [
+     "G1",
+     "G2"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/ChowDegree.lean:322 intersectionNumber_comp_perm",
+     "Components.lean:118",
+     "DivisorIntersectionProper.lean:142"
+    ],
+    "est_lines": 300
+   },
+   {
+    "id": "G4",
+    "title": "Multiplicity-1 irreducible Θ is integral",
+    "lean_statement": "theorem theta_integral (h : components = {W} ∧ mult W = 1) : IsIntegral Θ.subscheme ∧ GeometricallyIntegral (Θ.subschemeι ≫ B.hom)",
+    "math_proof": "Θ is a Cartier divisor on the regular (hence Cohen–Macaulay) surface B, so Θ is CM and has no embedded points. It is irreducible, and length 1 at the generic point makes it generically reduced. R0 + S1 gives reduced. Over K̄, integral implies geometrically integral.",
+    "depends_on": [
+     "G1",
+     "A5"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Divisors/EmbeddedPoints",
+     "StacksFrontier/AlgebraicGeometry/Divisors/AssociatedPointsDepth.lean",
+     "StacksFrontier/AlgebraicGeometry/Divisors/RegularSectionAssociatedPoints.lean:131 schemeAssociatedPoints_eq"
+    ],
+    "est_lines": 600
+   },
+   {
+    "id": "N1",
+    "title": "Theorem of the square",
+    "lean_statement": "theorem square (M) [IsInvertible M] (x y : Pt B) : Nonempty (tensorObj ((transl (x*y)).left^* M) M ≅ tensorObj ((transl x).left^* M) ((transl y).left^* M))",
+    "math_proof": "Pull back the cube relation m₁₂₃^*L ⊗ m₁^*L ⊗ m₂^*L ⊗ m₃^*L ≅ m₁₂^*L ⊗ m₁₃^*L ⊗ m₂₃^*L along B → B×B×B, a ↦ (a, x, y). Pullbacks through Spec K̄ (constant maps) are trivial. Then cancel in Pic.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/AbelianVariety/CubeRelation.lean:468 nonempty_cubeRelation",
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/AbelianVariety/Cube/Main.lean:243 hasTheoremOfTheCube",
+     "CubeRelation.lean:143 pullbackPicardClass_one"
+    ],
+    "est_lines": 700
+   },
+   {
+    "id": "N2",
+    "title": "Translates are numerically equivalent",
+    "lean_statement": "theorem int_transl (M N) [IsInvertible M] [IsInvertible N] (x : Pt B) : intersectionNumber … ![(transl x).left^* M, N] = intersectionNumber … ![M, N]",
+    "math_proof": "λ(x) = ((t_x^*M ⊗ M⁻¹)·N) is a group homomorphism B(K̄) → ℤ. This uses N1, bilinearity, and invariance of intersection numbers under the automorphism t_y over K̄. B(K̄) is divisible, so λ = 0.",
+    "depends_on": [
+     "N1"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/SurfaceEulerCharacteristic.lean:171 eulerCharacteristic_pullback_of_isIso",
+     "StacksFrontier/AlgebraicGeometry/GroupScheme/AbelianVariety/AlgClosedDivisiblePoints.lean:46 exists_comp_zpow_id_left_eq_of_surjective_of_isAlgClosed",
+     "PicardForm.lean:145"
+    ],
+    "est_lines": 550
+   },
+   {
+    "id": "N3",
+    "title": "Intersection of curves: O(C)·D = length(C∩D) ≥ 0; C² ≥ 0; disjoint ⇒ 0",
+    "lean_statement": "theorem curve_int_nonneg (C D distinct integral curves) : 0 ≤ O(C)·D ∧ (O(C)·D = Module.finrank K̄ Γ(C ∩ D, 𝒪)) ; theorem selfInt_nonneg (C) : 0 ≤ O(C)·O(C)",
+    "math_proof": "O(C)|_D has a section that is regular on the integral D, since D ⊄ C. Tag 0BEU then gives O(C)·D = (C∩D)·[pt], which is h⁰(𝒪_{C∩D}) ≥ 0. For C²: pick x with t_xC ≠ C, possible since C ≠ B. Then N2 gives O(C)² = O(t_xC)·C ≥ 0.",
+    "depends_on": [
+     "G2",
+     "N2"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/ChowDegree.lean:465 intersectionNumber_zero_eq_finrank_globalSections",
+     "DivisorIntersectionProper.lean:142"
+    ],
+    "est_lines": 700
+   },
+   {
+    "id": "H1",
+    "title": "genus Θ = 2 when Θ is integral",
+    "lean_statement": "theorem genus_theta (hint : IsIntegral Θ.subscheme) : genus (Θ.subschemeι ≫ B.hom) = 2",
+    "math_proof": "A4 with P3 gives χ(𝒪_Θ) = −1. h⁰ = 1 because Θ is proper and geometrically integral. Hⁱ = 0 for i ≥ 2 because dim Θ = 1. Hence h¹ = 2.",
+    "depends_on": [
+     "A4",
+     "P3",
+     "G4"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusCurve/Basic.lean:59 genus",
+     "RamanujanWeil/Arith/DeuringWModelChi.lean:178 (pattern: isIso_globalSections_of_geometricallyIntegral, 1 − g = χ)",
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusCurve/RiemannRoch.lean:85 eulerCharacteristic_unit_eq_one_sub_genus"
+    ],
+    "est_lines": 350
+   },
+   {
+    "id": "H2",
+    "title": "A genus-0 curve maps constantly to a genus-1 curve",
+    "lean_statement": "theorem const_of_genus0_genus1 {X Y} (sX : X ⟶ Spec K̄) (sY : Y ⟶ Spec K̄) [smooth proper curves] (hX : genus sX = 0) (hY : genus sY = 1) (φ : X ⟶ Y) (hφ : φ ≫ sY = sX) : ∃ y, ∀ x, φ.base x = y",
+    "math_proof": "If φ is nonconstant it is finite surjective. Factor φ = ψ ∘ Frobⁿ with ψ separable, using Frobenius factorization. The Frobenius twist keeps genus 0. Riemann–Hurwitz for ψ gives −2 = deg ψ·0 + deg R ≥ 0, a contradiction.",
+    "depends_on": [],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Curves/SeparableFrobeniusFactorization.lean",
+     "StacksFrontier/AlgebraicGeometry/Curves/InseparableFrobeniusGenus.lean:132 genus_eq_of_isPurelyInseparable_residueFieldMap",
+     "StacksFrontier/AlgebraicGeometry/Curves/RiemannHurwitzGenus.lean:225 two_mul_genus_sub_two_eq_of_invertibleCurveDegree_relativeDifferentials"
+    ],
+    "est_lines": 900
+   },
+   {
+    "id": "H3",
+    "title": "Genus-0 curves map constantly to B",
+    "lean_statement": "theorem P1_to_B_const (g : B ⟶ E ⊗ E') (hg : f ≫ g = [N]) {X} (sX) (hX : genus sX = 0) (φ : X ⟶ B.left) (hφ : φ ≫ B.hom = sX) : ∃ b, ∀ x, φ.base x = b",
+    "math_proof": "Compose with g and the two projections. Each map to E or E' is constant by H2, since an elliptic curve has genus 1 by Serre duality and Ω free. So φ ≫ g is constant. On K̄-points, the fibres of g lie in f(A[N]), which is finite by finite_tor. The image of the connected X is therefore a single point.",
+    "depends_on": [
+     "H2",
+     "I0"
+    ],
+    "library_refs": [
+     "RamanujanWeil/Arith/DeuringG7Tate.lean (Glue.univ)",
+     "finite_tor (RamanujanWeil/Arith, used in C19Final.lean)",
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusZeroProjectiveLine.lean:115"
+    ],
+    "est_lines": 550
+   },
+   {
+    "id": "H4",
+    "title": "A pointed smooth genus-1 curve in B is an elliptic subgroup up to translation",
+    "lean_statement": "theorem elliptic_of_genus_one {X} (sX) [smooth proper geom-irred curve] (hg : genus sX = 1) (σ : Spec K̄ ⟶ X) (hσ) (ι : X ⟶ B.left) : ∃ (C : Over _) (_ : GrpObj C) (_ : IsAbelianVariety K̄ C) (e : C.left ≅ X), abelianVarietyDimension C = 1 ∧ IsMonHom (Over.homMk (e.hom ≫ ι ≫ (transl (−ι(σ))).left))",
+    "math_proof": "The Abel–Jacobi map X → Jac X is an isomorphism in genus 1. Transport the group structure so that σ is the unit. A pointed morphism of abelian varieties is a homomorphism by the rigidity lemma.",
+    "depends_on": [],
+    "library_refs": [
+     "Abel.isIso_abelJacobi_of_genus_eq_one (used RamanujanWeil/Arith/DeuringG1Point.lean:62)",
+     "RamanujanWeil/Arith/DeuringDescentTwist.lean:48 isMonHom_of_pointed'",
+     "RamanujanWeil/Arith/DeuringDescentRigid.lean:39 eq_of_rigid"
+    ],
+    "est_lines": 1200
+   },
+   {
+    "id": "H5",
+    "title": "Normalization of integral Θ: genus ≤ 2, and equality forces Θ smooth",
+    "lean_statement": "theorem theta_smooth_or_low (hint : IsIntegral Θ) (hg : genus Θ = 2) : Smooth (Θ.subschemeι ≫ B.hom) ∨ genus (normalizationOverField K̄ _ ≫ _) ≤ 1",
+    "math_proof": "The normalization is finite and birational (Tag 0CE4), so its genus is at most genus Θ. If the genera are equal, the equality case makes the normalization an isomorphism. Then Θ is normal of dimension 1, hence regular, hence smooth over the perfect field K̄.",
+    "depends_on": [
+     "H1"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusCurve/BirationalGenus.lean:110,139 genus_le_of_isProper_of_isBirational, isIso_of_isProper_of_isBirational_of_genus_eq",
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusCurve/SmoothOfGenusEquality.lean:58 smooth_of_isIso_normalizationOverField_pullback",
+     "StacksFrontier/AlgebraicGeometry/Curves/NormalRegular.lean:65"
+    ],
+    "est_lines": 450
+   },
+   {
+    "id": "H6",
+    "title": "Exclude geometric genus 0 and 1 for integral Θ",
+    "lean_statement": "theorem not_low_genus (hint) (h : genus (normalization) ≤ 1) : False",
+    "math_proof": "Genus 0: the normalization is ℙ¹, and its map to B is constant by H3, but its image is Θ of dimension 1. Genus 1: by H4, Θ = b + C for an elliptic subgroup C. Choose x ∉ C, so Θ ∩ t_xΘ = ∅. By N3 (disjoint ⇒ 0) and Tag 0BEU, L·t_x^*L = 0. By N2, L·t_x^*L = L·L = 2. Contradiction.",
+    "depends_on": [
+     "H3",
+     "H4",
+     "H5",
+     "N2",
+     "N3",
+     "P3"
+    ],
+    "library_refs": [
+     "StacksFrontier/AlgebraicGeometry/Curves/GenusZeroProjectiveLine.lean:115 exists_isIso_projectiveSpaceOver_one_of_genus_eq_zero",
+     "DivisorIntersectionProper.lean:142"
+    ],
+    "est_lines": 800
+   },
+   {
+    "id": "H7",
+    "title": "Package Θ as ThetaCurveGeom + IsThetaCurveΨ",
+    "lean_statement": "theorem theta_left (hint) (hsm : Smooth (Θ.subschemeι ≫ B.hom)) (hg : genus = 2) : ∃ T : ThetaCurveGeom B, IsThetaCurveΨ B πB T.incl  -- X := Θ.subscheme, incl := Θ.subschemeι ≫ (transl 1).left, j := Iso.refl",
+    "math_proof": "IsCurve comes from integral + dim 1. Proper and projective come from the closed immersion into projective B. σ is a closed point of a nonempty scheme of finite type over K̄. IsThetaCurve and IsThetaCurveΨ use the same L and t with b = 1, and the twist clause is copied from PrincipallyPolarizedTwP. Transfer along transl 1, which lies over the base.",
+    "depends_on": [
+     "H1",
+     "H5",
+     "H6",
+     "G4",
+     "A5"
+    ],
+    "library_refs": [
+     "RamanujanWeil/Arith/DeuringG7ThetaJ.lean:78 ThetaCurveGeom",
+     "RamanujanWeil/Arith/C2ThetaPsi.lean:35 IsThetaCurveΨ",
+     "isProjective_of_isAbelianVariety (used RamanujanWeil/Arith/C19Final.lean)",
+     "StacksFrontier/AlgebraicGeometry/Variety/Defs/Projective.lean:83"
+    ],
+    "est_lines": 550
+   },
+   {
+    "id": "R1",
+    "title": "Two components: C_i² = 0 and C₁·C₂ = 1",
+    "lean_statement": "theorem two_comp_numbers (W₁ W₂ …) : O(W₁)·O(W₁) = 0 ∧ O(W₂)·O(W₂) = 0 ∧ O(W₁)·W₂ = 1",
+    "math_proof": "By Tag 0BES on Θ with O(W_i), plus Tag 0BEU and symmetry: 1 = L·W_i = W_i² + W₁W₂. Each W_i² is even (A3), so W₁W₂ is odd. W₁W₂ ≥ 0 and W_i² ≥ 0 by N3. Hence W₁W₂ = 1 and W_i² = 0.",
+    "depends_on": [
+     "G1",
+     "G2",
+     "A3",
+     "N3"
+    ],
+    "library_refs": [
+     "Components.lean:118",
+     "ChowDegree.lean:322"
+    ],
+    "est_lines": 400
+   },
+   {
+    "id": "R2",
+    "title": "Each component is a smooth genus-1 curve, so an elliptic subgroup after translation",
+    "lean_statement": "theorem comp_elliptic (W) (hW2 : O(W)² = 0) : genus W = 1 ∧ Smooth (W.subschemeι ≫ B.hom) ∧ (H4 conclusion for ι = W.subschemeι)",
+    "math_proof": "A4 gives χ(𝒪_W) = 0, and h⁰ = 1, so genus W = 1. The normalization has genus 0 or 1; genus 0 is excluded by H3. In genus 1 the Tag 0CE4 equality case gives W smooth. Then apply H4.",
+    "depends_on": [
+     "R1",
+     "A4",
+     "H3",
+     "H4",
+     "H5"
+    ],
+    "library_refs": [
+     "BirationalGenus.lean:139",
+     "SmoothOfGenusEquality.lean:58"
+    ],
+    "est_lines": 600
+   },
+   {
+    "id": "R3",
+    "title": "The addition map C₁ ⊗ C₂ → B is an isomorphism",
+    "lean_statement": "theorem add_iso (C₁ C₂ elliptic, ι_i homs, O(C₁)·C₂ = 1) : ∃ e : B ≅ C₁ ⊗ C₂, IsMonHom e.hom",
+    "math_proof": "a = (fst ≫ ι₁) * (snd ≫ ι₂) is a homomorphism because B is commutative. ker a ≅ C₁ ×_B C₂ via c ↦ (c, c⁻¹). That intersection has length O(C₁)·C₂ = 1 (N3), so ker a = Spec K̄ and a is a monomorphism. A proper monomorphism is a closed immersion, and a closed immersion into integral B of the same dimension is an isomorphism. Alternatively: finite birational onto normal B is an isomorphism. Set e := (asIso a).symm; IsMonHom holds for the inverse.",
+    "depends_on": [
+     "R1",
+     "R2",
+     "N3"
+    ],
+    "library_refs": [
+     "isCommMonObj_of_isProper_of_geometricallyIntegral (RamanujanWeil/Arith/DeuringG6ConstRank.lean:91)",
+     "ChowDegree.lean:465",
+     "(proper mono ⇒ closed immersion: NOT found by grep — see risks)"
+    ],
+    "est_lines": 1200
+   },
+   {
+    "id": "T",
+    "title": "Assemble ThetaDichotomyΨP",
+    "lean_statement": "theorem thetaDichotomyΨP : ThetaDichotomyΨP K",
+    "math_proof": "Obtain L and t ≠ 0 from h⁰ = 1, then apply the G1 trichotomy. Case (a): G4, then H1 and H5 (with H6 removing the low-genus branch), then H7 gives the left disjunct. Case (b): G3 gives False. Case (c): R1, R2 and R3 give the right disjunct with C₁, C₂ of dimension 1.",
+    "depends_on": [
+     "G1",
+     "G3",
+     "G4",
+     "H1",
+     "H5",
+     "H6",
+     "H7",
+     "R1",
+     "R2",
+     "R3",
+     "I0"
+    ],
+    "library_refs": [
+     "RamanujanWeil/Arith/C2ThetaPsi.lean:53"
+    ],
+    "est_lines": 300
+   }
+  ],
+  "risks": [
+   "The Prop as stated cannot be proved by this route. ThetaDichotomyΨ quantifies over an arbitrary f with a finite kernel and an arbitrary L. L·L = 2 then needs χ(O_B) = 0 or Mumford vanishing (both absent), and the P¹-exclusion needs a dual isogeny. I0 changes the interface (PrincipallyPolarizedTwP, LevelSectionDescentTwP, thetaJacobianModelΨ_of_gaps, deligneBound_of_three) and must be agreed before the swarm starts. The alternative needs the eigen-decomposition of f_*O for a Galois cover plus a trace splitting, roughly 2–3k more lines.",
+   "C19 strengthening hits KERNEL PITFALLS (b) and (c): eN is stated on externalTensorProduct S.J.hom S'.J.hom over `pullback S.J.hom S'.J.hom`, while f.left lives on (S.J ⊗ S'.J).left. Moving it along e : Q.B ≅ G.B also needs the descended `N.obj` / descDatum spelling. Use the generic-lemma-plus-subst fix pattern and pass partial applications, not lambdas.",
+   "A2 (Serre duality) has a spelling gap. SerreDualityLocallyFree uses `dualizingModule f` and `Stacks.Duality.sheafCohomology`, while SmoothDualizingModule gives `relativeDualizingModule`, and eulerCharacteristic uses cohomologyOverField. The identifications between them are unverified. This is the main early risk; prototype A1 and A2 first.",
+   "H4 needs the Abel–Jacobi genus-1 iso for an arbitrary smooth genus-1 curve. The existing uses (DeuringG1Point, DeuringG1Assembly) feed Weierstrass/JacSite-shaped data, so building the Jacobian inputs for an arbitrary curve may cost much more than estimated.",
+   "R3 needs 'proper monomorphism ⇒ closed immersion' or 'finite birational onto normal ⇒ iso'. Neither was found by grep (Mathlib/AlgebraicGeometry and Stacks Morphisms). The kernel-scheme ≅ C₁ ∩ C₂ identification is also new.",
+   "G4 (Cartier divisor on a CM surface, generically reduced ⇒ reduced): the R0+S1 reducedness criterion in scheme form was not located. The associated-points API exists, but this may take more than 600 lines.",
+   "H2 relies on Frobenius factorization and Riemann–Hurwitz lemmas whose exact hypotheses (generically étale witness `exists_etale_comp_ι`) were not read in full. An alternative via the Pic norm may be needed.",
+   "The two ampleness predicates (Stacks.Ample.IsAmple in the Props vs Scheme.Modules.IsAmple in intersectionNumber_pos) need a bridge. AmplePredicateBridge exists but the exact lemma was not checked.",
+   "Several leaves (G1, G3, R1) quantify over TopDimIntegralSubscheme finsums, which are fiddly. Expect the line counts to drift up by 30–50%."
+  ]
+ }
+}

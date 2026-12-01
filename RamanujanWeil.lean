@@ -155,3 +155,4 @@ import RamanujanWeil.Arith.DeuringG7AJHeisAxioms
 import RamanujanWeil.Arith.DeuringG7AmpleDescentAxioms
 import RamanujanWeil.Arith.DeuringG7ThetaJAxioms
 import RamanujanWeil.Arith.DeuringG7G2Desc2CanonAxioms
+import RamanujanWeil.Arith.TFinal_Deligne
