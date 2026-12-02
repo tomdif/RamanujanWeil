@@ -41,5 +41,21 @@
     "RamanujanWeil/Bridge.lean": "577d88f70dccac3b789a35c947efa65657c0ca60911b4b252e3268e3b987313f",
     "docs/stacks_patches/FundamentalClassDeterminant.lean.orig": "1df342b04eb6f5770d622151de5def20b736f6f5a3ba10cd6b65b306ac80a833",
     ".lake/packages/Stacks/StacksFrontier/AlgebraicGeometry/Duality/FundamentalClassDeterminant.lean (patched)": "14097429c52727583107235d7524553762aaebf12e229bfb7ab1159b32147d3e"
+  },
+  "dependency_footprint": {
+    "method": "scripts/audit/DepScan.lean: constant closure of deligneBound and abs_tau_le_divisors_uncond via getUsedConstantsAsSet",
+    "closure": "384048 constants in 17365 modules",
+    "per_package_constants": {
+      "StacksFrontier": 203603,
+      "StacksCore": 1131,
+      "Weil": 241,
+      "Mathlib": 161874,
+      "RamanujanWeil": 8532,
+      "Init+Std": 8438,
+      "Batteries+Aesop": 229
+    },
+    "per_module_counts": "docs/verification/dependency_footprint_2026_12_01.txt",
+    "summary": "docs/DEPENDENCY_FOOTPRINT.md",
+    "note": "AxiomMath Stacks and Weil are used as proved foundations; none of their content is re-proved in this repository."
   }
 }

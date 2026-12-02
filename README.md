@@ -39,7 +39,8 @@ declarations are used.
 
 **[Θ-stack ledger](docs/THETA_STATUS.md) · [Finish plan and log](docs/DELIGNE_FINISH_PLAN.md) ·
 [Verification 2026-12-01](docs/verification/deligne_2026_12_01.json) ·
-[Weil bridge](docs/WEIL_BRIDGE.md) · [Arithmetic route](docs/ARITH_ROUTE.md)**
+[Dependency footprint](docs/DEPENDENCY_FOOTPRINT.md) · [Weil bridge](docs/WEIL_BRIDGE.md) ·
+[Arithmetic route](docs/ARITH_ROUTE.md)**
 
 ## The proof route
 
@@ -58,6 +59,11 @@ The proof follows the **Ihara–Birch and Deuring** route and depends on two Axi
   finite fields (`Weil.satisfiesWeilEstimate`), applied to `H¹` of elliptic curves for Hasse's
   bound ([CurveH1](RamanujanWeil/Ihara/CurveH1.lean),
   [HasseAll](RamanujanWeil/Ihara/HasseAll.lean)).
+
+These libraries are used as proved foundations, not re-proved here. The constant-level
+[dependency footprint](docs/DEPENDENCY_FOOTPRINT.md) of `deligneBound` and the all-`n` bound is
+about 205,000 Stacks constants (12,371 modules), 241 Weil constants (18 modules), 162,000 Mathlib
+constants, and 8,532 constants of this repository (400 modules).
 
 What is new here is the comparison of traces. Weil II gives an exponential-sum identity for point
 counts of the Weierstrass family. Ihara–Birch, the Eichler–Selberg trace formula and Deuring's

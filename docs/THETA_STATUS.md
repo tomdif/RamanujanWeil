@@ -6,6 +6,8 @@ DeligneBound.bound : ∀ p prime, τ(p)² ≤ 4·p¹¹ (τ = coefficient of q∏
 Chain: thetaAlbaneseLvl_proved (A19 ∘ A10 = TAlbR10_A19 + TAlbR10_A10g2a) and thetaDichotomyLvl_proved
 (T: h⁰=1 ⇒ t≠0; TDichR10_R3.theta_dichotomy_level_R3 ⇒ TDichR10_H7.theta_left_level_of_mult or R3) → deligneBound_of_lvl.
 **Every n (12-01):** `RamanujanWeil.TauPort.abs_tau_le_divisors_uncond` |τ(n)| ≤ d(n)·n^{11/2} and `abs_tau_le_rpow_uncond`, std axioms (TauPort = RamanujanLean Hecke theory, 113 files ported to v4.34).
+**Full build (12-01):** `lake build RamanujanWeil RamanujanWeil.Axioms RamanujanWeil.Arith.TFinalAxioms RamanujanWeil.TauPort.RPAxioms` 31316/31316 jobs, no errors.
+**Dependencies:** uses AxiomMath Stacks (~205k constants) and Weil (241 constants) as proved foundations, not re-proved; see [DEPENDENCY_FOOTPRINT.md](DEPENDENCY_FOOTPRINT.md).
 Caveat: builds with the local Stacks elaboration patch in docs/stacks_patches (explicit (Z := …) argument; no statement change).
 
 Top reduction (PROVED, std axioms, verified): `TIface3_LevelProof.deligneBound_of_lvl :

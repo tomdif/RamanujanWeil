@@ -1,6 +1,6 @@
 # Finishing Deligne: plan from the frontier (2026-11-25)
 
-> **DONE 2026-12-01.** All eight Props are discharged. `RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound` uses standard axioms only ([TFinal_Deligne.lean](../RamanujanWeil/Arith/TFinal_Deligne.lean)). The Θ-stack (`ThetaDichotomyLvl`, `ThetaAlbaneseLvl`) was finished in 10 agent rounds; the leaf ledger is [THETA_STATUS.md](THETA_STATUS.md). The plan and log below are kept as history.
+> **DONE 2026-12-01.** All eight Props are discharged. `RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound` uses standard axioms only ([TFinal_Deligne.lean](../RamanujanWeil/Arith/TFinal_Deligne.lean)). The Θ-stack (`ThetaDichotomyLvl`, `ThetaAlbaneseLvl`) was finished in 10 agent rounds; the leaf ledger is [THETA_STATUS.md](THETA_STATUS.md). A full `lake build` (31,316 jobs) passed the same day. The result rests on AxiomMath Stacks and Weil as proved foundations ([DEPENDENCY_FOOTPRINT.md](DEPENDENCY_FOOTPRINT.md)). The plan and log below are kept as history.
 
 `Arith/DeligneFrontier.lean` (`Frontier.deligneBound_of_frontier`, standard axioms) proves
 `RamanujanTau.DeligneBound` from eight named Props at every `GF(p, n)`. This file is the working
