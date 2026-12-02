@@ -10,7 +10,7 @@
   },
   "headline": "RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound (for every prime p, tau(p)^2 <= 4 p^11)",
   "verification_method": [
-    "Per-module compilation through scripts/leanlock.sh (lean -o/-i); this is not a single full `lake build` run.",
+    "Per-module compilation through scripts/leanlock.sh (lean -o/-i); followed by a full `lake build RamanujanWeil RamanujanWeil.Axioms RamanujanWeil.Arith.TFinalAxioms RamanujanWeil.TauPort.RPAxioms` (31316/31316 jobs, no errors, 2026-12-01 22:58 AST), whose axiom audits printed only propext, Classical.choice and Quot.sound.",
     "Axiom audit: lake env lean RamanujanWeil/Arith/TFinalAxioms.lean (output below).",
     "Staleness check: every one of the 394 local modules in the import closure has an .olean. The 12 modules whose source was newer than their .olean, or whose .olean predated a dependency's, were recompiled from source and compared byte-for-byte with the .olean the audit used. 11 were identical. ChartValues differed only in one 8-byte float of build metadata; its source contains no floats.",
     "Each of the 47 Theta-stack leaves was re-audited (#print axioms) by a separate verifier pass; see docs/THETA_STATUS.md."

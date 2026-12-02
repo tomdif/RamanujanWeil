@@ -146,8 +146,10 @@ audit declarations used only the expected standard axioms. Source hashes and
 outputs are in the [publication record](docs/verification/publication_2026_11_11.json).
 The 2026-12-01 unconditional theorem was checked by per-module compilation, a staleness check
 of all 394 local modules in its closure, and a fresh axiom audit. That record is
-[deligne_2026_12_01.json](docs/verification/deligne_2026_12_01.json). A full single `lake build`
-of the new closure has not yet been recorded.
+[deligne_2026_12_01.json](docs/verification/deligne_2026_12_01.json). A full `lake build
+RamanujanWeil RamanujanWeil.Axioms RamanujanWeil.Arith.TFinalAxioms RamanujanWeil.TauPort.RPAxioms`
+then completed with 31316/31316 jobs and no errors, and its axiom audits printed only
+`propext`, `Classical.choice` and `Quot.sound`.
 
 The verifier builds `RamanujanWeil` and `RamanujanWeil.Axioms`, then checks
 62 declarations across the Weil bridge and latest reductions in one process.
