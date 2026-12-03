@@ -1,5 +1,7 @@
 # Theta/Jacobian model: current reduction
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). `ThetaJacobianModel` is discharged on the level-quotient route (`ThetaDichotomyLvl` and `ThetaAlbaneseLvl`, see `TFinal_Deligne.lean`). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 The public entry point is
 `RamanujanWeil.Arith.Deuring.Geom.G7.ThetaJ.thetaJacobianModel_of_gaps`.
 It proves `ThetaJacobianModel K` from five explicit propositions. This remains

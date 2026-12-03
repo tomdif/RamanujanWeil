@@ -1,5 +1,7 @@
 # A3-ord, G7: Tate's isogeny theorem — route, blueprint, status (2026-11-09)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `docs/ARITH_DEURING_PLAN.md` (G7, G8), `ARITH_DEURING_PROGRESS{,2}.md`,
 `ARITH_DEURING_G1.md` and `ARITH_DEURING_G6.md`. The new files are
 `RamanujanWeil/Arith/DeuringG7{Alg,Prod,Tate}.lean`, audited in `DeuringG7Axioms.lean`. No

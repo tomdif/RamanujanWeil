@@ -129,3 +129,49 @@ open RamanujanWeil.Arith.Deuring.Geom.G7.Genus2Descent.Desc2
 #print axioms genus2FrobDescent_of_presRigid_of_fixed
 
 end PublicAudit4
+
+-- RamanujanWeil/Arith/TFinalAxioms.lean
+section PublicAuditFinal
+
+/-! The unconditional Deligne bound (2026-12-01). -/
+
+#print axioms RamanujanWeil.Arith.TFinal.deligneBound
+#print axioms RamanujanWeil.Arith.TFinal.thetaDichotomyLvl_proved
+#print axioms RamanujanWeil.Arith.TFinal.thetaAlbaneseLvl_proved
+#print axioms RamanujanWeil.Arith.TFinal.a10Statement
+#print axioms RamanujanWeil.Arith.Deuring.Geom.G7.LevelIface.deligneBound_of_lvl
+
+end PublicAuditFinal
+
+-- RamanujanWeil/TauPort/RPAxioms.lean
+section PublicAuditRP
+
+/-! Ramanujan–Petersson for every `n` (2026-12-01). -/
+
+#print axioms RamanujanWeil.TauPort.abs_tau_le_divisors_uncond
+#print axioms RamanujanWeil.TauPort.abs_tau_le_rpow_uncond
+
+end PublicAuditRP
+
+section PublicAuditDeligneConsequences
+
+/-! Consequences of Deligne's bound, made unconditional by `RamanujanWeil.Arith.TFinal.deligneBound`
+(2026-12-03; `RamanujanWeil/TauPort/DeligneConsequences.lean`). -/
+
+#print axioms RamanujanTau.HafnerFinal.tauL_positive_proportion_uncond
+#print axioms RamanujanTau.WienerIkehara.tau_PNT_uncond
+#print axioms RamanujanTau.WienerIkehara.tau_PNT_tau_uncond
+#print axioms RamanujanTau.EigenformEdge.tau_PNT_recovered_uncond
+#print axioms RamanujanTau.TauPNT.tau_prime_sign_changes_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_pos_mass_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_neg_mass_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_pos_count_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_neg_count_uncond
+#print axioms RamanujanTau.VoronoiPointwise.tau_partial_sum_35_6_uncond
+#print axioms RamanujanTau.VoronoiPointwise.tau_voronoi_pointwise_uncond
+#print axioms RamanujanTau.VoronoiPointwise.short_uncond
+#print axioms RamanujanTau.SelbergCoeffs.abs_alpha_le_one_uncond
+#print axioms RamanujanTau.SelbergCoeffs3.selberg_two_sided_uncond
+#print axioms RamanujanTau.QFProof5.mv2_uncond
+
+end PublicAuditDeligneConsequences

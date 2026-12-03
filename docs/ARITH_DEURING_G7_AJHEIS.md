@@ -1,5 +1,7 @@
 # A3-ord, G7 AJ + Heisenberg: Heisenberg is proved, Abel–Jacobi reduced to a class-group bridge (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `ARITH_DEURING_G7DGAPS.md` §5, which left two inputs of `DGeomGapsAll K`:
 `AbelJacobiAll K` and `ThetaHeisenbergAll K`.
 

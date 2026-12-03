@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01",
+  "status": "passed",
+  "base_commit": "5e1bede75c8ee2f741bbd4b1b51a42aa3efdcd92",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "pins": {
+    "Weil": "27cdb20",
+    "Stacks": "012108f + local elaboration patch (docs/stacks_patches)",
+    "Mathlib": "16edf57"
+  },
+  "headline": "RamanujanWeil.Arith.TFinal.deligneBound : RamanujanTau.DeligneBound (for every prime p, tau(p)^2 <= 4 p^11)",
+  "verification_method": [
+    "Per-module compilation through scripts/leanlock.sh (lean -o/-i); followed by a full `lake build RamanujanWeil RamanujanWeil.Axioms RamanujanWeil.Arith.TFinalAxioms RamanujanWeil.TauPort.RPAxioms` (31316/31316 jobs, no errors, 2026-12-01 22:58 AST), whose axiom audits printed only propext, Classical.choice and Quot.sound.",
+    "Axiom audit: lake env lean RamanujanWeil/Arith/TFinalAxioms.lean (output below).",
+    "Staleness check: every one of the 394 local modules in the import closure has an .olean. The 12 modules whose source was newer than their .olean, or whose .olean predated a dependency's, were recompiled from source and compared byte-for-byte with the .olean the audit used. 11 were identical. ChartValues differed only in one 8-byte float of build metadata; its source contains no floats.",
+    "Each of the 47 Theta-stack leaves was re-audited (#print axioms) by a separate verifier pass; see docs/THETA_STATUS.md."
+  ],
+  "audit_output": [
+    "'RamanujanWeil.Arith.TFinal.deligneBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanWeil.Arith.TFinal.thetaDichotomyLvl_proved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanWeil.Arith.TFinal.thetaAlbaneseLvl_proved' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanWeil.Arith.TFinal.a10Statement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanWeil.Arith.Deuring.Geom.G7.LevelIface.deligneBound_of_lvl' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "external_dependencies_used": [
+    "AxiomMath/Stacks: Deligne's Weil II weight bound for lisse l-adic sheaves (Laumon Fourier route, StacksFrontier/.../EtaleCohomology/Trace/WeilII*) and the Grothendieck-Lefschetz trace formula, applied to symmetric powers of R^1 of the universal Weierstrass family (Ihara/WeilPackage.lean, Ihara/FinalApprox.lean)",
+    "AxiomMath/Stacks: algebraic geometry (Jacobians, Picard schemes, intersection theory, duality, abelian varieties); about 21,000 modules in the import closure",
+    "AxiomMath/Weil: Weil.satisfiesWeilEstimate (RH over finite fields), applied to H^1 of elliptic curves for Hasse's bound (Ihara/CurveH1.lean, Ihara/HasseAll.lean)",
+    "Not used: AxiomMath/RamanujanPetersson"
+  ],
+  "source_sha256": {
+    "RamanujanWeil/Arith/TFinal_Deligne.lean": "3e89715a997c4fd60ed05a8cb75cab9f4dbd1371ab4303a4c430b7596d93e694",
+    "RamanujanWeil/Arith/TFinalAxioms.lean": "7de5029a79de6bdc510ee31e59f95d3c0462d74f23a87cce4df523591256849f",
+    "RamanujanWeil/Arith/TIface3_LevelProof.lean": "ba99cfea83675113f446d568d0b5f7e5a61bf1cabb82574548c4bf584d0f8f44",
+    "RamanujanWeil/Arith/TIface2_Chain.lean": "4fa62cf1f6cbe8f043b3c2be9277533d506b0753ceaed68a7bee9787ffed73f8",
+    "RamanujanWeil/Arith/TAlbR10_A10g2a.lean": "b1a5c6326ed76a47b0f3dd174ee03c2b87a1f0e3cea0861da2dcc498b206bd5d",
+    "RamanujanWeil/Arith/TAlbR10_A19.lean": "b34b86caf813a9ac01879508b8447a32e9e47d2bd0de6ac005eb204c229da52b",
+    "RamanujanWeil/Arith/TDichR10_H7.lean": "6a7a8bf9a3ea333763febbe3c9d2aabda7e5d2453f9d0ad32ad62508325f4676",
+    "RamanujanWeil/Arith/TDichR10_R3.lean": "bd78ec9a71796151f183f0e1c4681567e376e1cc40871865c8c94e60a6d410c6",
+    "RamanujanWeil/Tau.lean": "b25e14a56356c23eae33952f0bb46bba99d71427d34f12187f16664aafe2c2ae",
+    "RamanujanWeil/Bridge.lean": "577d88f70dccac3b789a35c947efa65657c0ca60911b4b252e3268e3b987313f",
+    "docs/stacks_patches/FundamentalClassDeterminant.lean.orig": "1df342b04eb6f5770d622151de5def20b736f6f5a3ba10cd6b65b306ac80a833",
+    ".lake/packages/Stacks/StacksFrontier/AlgebraicGeometry/Duality/FundamentalClassDeterminant.lean (patched)": "14097429c52727583107235d7524553762aaebf12e229bfb7ab1159b32147d3e"
+  },
+  "dependency_footprint": {
+    "method": "scripts/audit/DepScan.lean: constant closure of deligneBound and abs_tau_le_divisors_uncond via getUsedConstantsAsSet",
+    "closure": "384048 constants in 17365 modules",
+    "per_package_constants": {
+      "StacksFrontier": 203603,
+      "StacksCore": 1131,
+      "Weil": 241,
+      "Mathlib": 161874,
+      "RamanujanWeil": 8532,
+      "Init+Std": 8438,
+      "Batteries+Aesop": 229
+    },
+    "per_module_counts": "docs/verification/dependency_footprint_2026_12_01.txt",
+    "summary": "docs/DEPENDENCY_FOOTPRINT.md",
+    "note": "AxiomMath Stacks and Weil are used as proved foundations; none of their content is re-proved in this repository."
+  }
+}

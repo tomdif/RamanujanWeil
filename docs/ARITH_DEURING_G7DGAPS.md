@@ -1,5 +1,7 @@
 # A3-ord, G7-D-gaps: the divisor bridge is proved (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 This continues `ARITH_DEURING_G7DGEOM.md` §6, which listed the three inputs bundled in
 `DGeomGaps`. **`RRStabilizerBridge` is now a theorem** for every `N ≥ 2`, which covers every level
 `N = ℓⁿ⁺¹` used by `thetaFamilyOf`. `ThetaHeisenberg` and `AbelJacobiMathlib` are still named

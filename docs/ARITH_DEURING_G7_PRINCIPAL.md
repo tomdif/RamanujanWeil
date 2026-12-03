@@ -1,5 +1,7 @@
 # A3-ord, G7: `PrincipalFiniteness` reduced to Θ + J and C-descent (2026-11-10)
 
+> **Status 2026-12-01: resolved.** `RamanujanTau.DeligneBound` is now proved unconditionally (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms only). Principal finiteness follows from the proved level Props (`TIface2_Chain`, `TFinal_Deligne`). The open inputs described below are historical. For current status see [README](../README.md) and [THETA_STATUS](THETA_STATUS.md).
+
 > **Current refinement:** [Theta/Jacobian reductions](ARITH_DEURING_G7_THETAJ.md)
 > prove the Frobenius twist and product branch, and splits the remaining input
 > into five named propositions. [Genus-2 descent](ARITH_DEURING_G7_G2DESCENT.md)

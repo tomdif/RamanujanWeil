@@ -1,0 +1,17 @@
+import RamanujanWeil.TauPort.DeligneConsequences
+
+#print axioms RamanujanTau.HafnerFinal.tauL_positive_proportion_uncond
+#print axioms RamanujanTau.WienerIkehara.tau_PNT_uncond
+#print axioms RamanujanTau.WienerIkehara.tau_PNT_tau_uncond
+#print axioms RamanujanTau.EigenformEdge.tau_PNT_recovered_uncond
+#print axioms RamanujanTau.TauPNT.tau_prime_sign_changes_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_pos_mass_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_neg_mass_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_pos_count_uncond
+#print axioms RamanujanTau.TauSignsQuant.tau_neg_count_uncond
+#print axioms RamanujanTau.VoronoiPointwise.tau_partial_sum_35_6_uncond
+#print axioms RamanujanTau.VoronoiPointwise.tau_voronoi_pointwise_uncond
+#print axioms RamanujanTau.VoronoiPointwise.short_uncond
+#print axioms RamanujanTau.SelbergCoeffs.abs_alpha_le_one_uncond
+#print axioms RamanujanTau.SelbergCoeffs3.selberg_two_sided_uncond
+#print axioms RamanujanTau.QFProof5.mv2_uncond
