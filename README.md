@@ -31,6 +31,30 @@ RamanujanLean into [`TauPort/`](RamanujanWeil/TauPort) (113 files). Statements a
 apart from `Finsupp.single` → `AddMonoidAlgebra.single` in Laurent-polynomial lemmas, which
 Mathlib's new `AddMonoidAlgebra` structure requires.
 
+**Consequences of Deligne's bound, unconditionally (2026-12-03).** RamanujanLean proves a number of
+analytic results about Δ under the hypothesis `[RamanujanTau.DeligneBound]`. Their modules are now
+ported into [`TauPort/`](RamanujanWeil/TauPort) (672 further files), and
+[`TauPort/DeligneConsequences.lean`](RamanujanWeil/TauPort/DeligneConsequences.lean) discharges the
+hypothesis with `TFinal.deligneBound`. Each theorem below has the same statement as its conditional
+source, and `#print axioms` gives only the three standard axioms
+([audit](RamanujanWeil/TauPort/DeligneConsequencesAxioms.lean),
+[record](docs/verification/deligne_consequences_2026_12_03.json)):
+
+| Result | Theorem |
+|---|---|
+| Hafner's theorem for Δ: a positive proportion of the nontrivial zeros of L(Δ,s) lie on Re s = 6 | `RamanujanTau.HafnerFinal.tauL_positive_proportion_uncond` |
+| Prime number theorem for τ: Σ_{p<N} τ(p) log p = o(N^{13/2}) | `RamanujanTau.WienerIkehara.tau_PNT_tau_uncond`, `tau_PNT_uncond`, `EigenformEdge.tau_PNT_recovered_uncond` |
+| τ(p) > 0 and τ(p) < 0 for infinitely many primes | `RamanujanTau.TauPNT.tau_prime_sign_changes_uncond` |
+| Each sign of τ(p) carries at least N/12 of the logarithmic prime mass below N | `RamanujanTau.TauSignsQuant.tau_{pos,neg}_{mass,count}_uncond` |
+| Σ_{n≤x} τ(n) ≪ x^{35/6+ε}; pointwise truncated Voronoi; short sums | `RamanujanTau.VoronoiPointwise.tau_partial_sum_35_6_uncond`, `tau_voronoi_pointwise_uncond`, `short_uncond` |
+| Selberg's coefficients of L(Δ,s)^{−1/2}: \|α(n)\| ≤ 1 and Σ_{n≤N} α(n)²/n ≍ (log N)^{1/4} | `RamanujanTau.SelbergCoeffs.abs_alpha_le_one_uncond`, `SelbergCoeffs3.selberg_two_sided_uncond` |
+| Hafner's mollified second moment, θ ≤ 1/81600 | `RamanujanTau.QFProof5.mv2_uncond` |
+
+The port changed proofs only, to adapt them to Lean v4.34 and Mathlib `16edf57`, with one exception:
+Mathlib no longer has a `StrongFEPair` structure. The two definitions `heckePair` (in
+`HeckeL/Basic` and `HeckeConvexGeneral/Hecke`) are now typed `WeakFEPair ℂ`, with a separate lemma
+`heckePair_isStrongFEPair`; their fields and every theorem statement are unchanged.
+
 The prime bound is in [`TFinal_Deligne.lean`](RamanujanWeil/Arith/TFinal_Deligne.lean), and `#print axioms` gives
 only `propext`, `Classical.choice` and `Quot.sound`. τ is the computable coefficient of
 `Δ = q ∏ (1 − qᵏ)²⁴` from [Tau.lean](RamanujanWeil/Tau.lean), checked against τ(2) = −24,

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-03",
+  "status": "passed",
+  "base_commit": "2ac32e01596393e368d9f4ccc1b214b12ae65aed",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "pins": {
+    "Weil": "27cdb20",
+    "Stacks": "012108f + local elaboration patch (docs/stacks_patches)",
+    "Mathlib": "16edf57"
+  },
+  "headline": "Consequences of Deligne's bound proved in RamanujanLean under [RamanujanTau.DeligneBound], restated without the hypothesis and discharged by RamanujanWeil.Arith.TFinal.deligneBound",
+  "theorems": [
+    "RamanujanTau.HafnerFinal.tauL_positive_proportion_uncond (Hafner: positive proportion of zeros of L(Delta,s) on Re s = 6)",
+    "RamanujanTau.WienerIkehara.tau_PNT_uncond, tau_PNT_tau_uncond, RamanujanTau.EigenformEdge.tau_PNT_recovered_uncond (prime number theorem for tau)",
+    "RamanujanTau.TauPNT.tau_prime_sign_changes_uncond (tau(p) changes sign infinitely often)",
+    "RamanujanTau.TauSignsQuant.tau_{pos,neg}_{mass,count}_uncond (each sign carries >= N/12 of the log prime mass)",
+    "RamanujanTau.VoronoiPointwise.tau_partial_sum_35_6_uncond, tau_voronoi_pointwise_uncond, short_uncond",
+    "RamanujanTau.SelbergCoeffs.abs_alpha_le_one_uncond, RamanujanTau.SelbergCoeffs3.selberg_two_sided_uncond",
+    "RamanujanTau.QFProof5.mv2_uncond (Hafner's mollified second moment, theta <= 1/81600)"
+  ],
+  "port": {
+    "source": "tomdif/RamanujanLean (local ~/RamanujanTau), Lean v4.30.0-rc2, Mathlib 606efcb7",
+    "files_added": 672,
+    "total_TauPort_files": 789,
+    "changes": "Proof adaptations only (convert!/congr_deriv for instance side goals, try around no-op simp, renamed Mathlib lemmas, explicit integrands, maxRecDepth for two kernel decides, reserved filename Aux.lean -> AuxLemmas.lean). One definition type change: heckePair in HeckeL/Basic and HeckeConvexGeneral/Hecke is now WeakFEPair ℂ (Mathlib removed StrongFEPair) with a separate lemma heckePair_isStrongFEPair; fields and all theorem statements unchanged.",
+    "source_scan": "no axiom declarations; 'sorry' and 'native_decide' occur only in comments"
+  },
+  "verification_method": [
+    "lake build of all ported targets plus DeligneConsequences and DeligneConsequencesAxioms: 31932/31932 jobs, no errors (2026-12-03)",
+    "lake build RamanujanWeil (root now imports TauPort.DeligneConsequences): 31982/31982 jobs, no errors",
+    "Axiom audit output below; sorryAx does not occur",
+    "lake env lean scripts/audit/public.lean (scripts/leanlock.sh): 81 #print axioms results, axioms used only propext, Classical.choice, Quot.sound; no sorryAx, no Lean.ofReduceBool"
+  ],
+  "audit_output": [
+    "'RamanujanTau.TauSignsQuant.tau_pos_count_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.TauSignsQuant.tau_neg_count_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.VoronoiPointwise.tau_partial_sum_35_6_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.VoronoiPointwise.tau_voronoi_pointwise_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.VoronoiPointwise.short_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.SelbergCoeffs.abs_alpha_le_one_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.SelbergCoeffs3.selberg_two_sided_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.QFProof5.mv2_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.HafnerFinal.tauL_positive_proportion_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.WienerIkehara.tau_PNT_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.WienerIkehara.tau_PNT_tau_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.EigenformEdge.tau_PNT_recovered_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.TauPNT.tau_prime_sign_changes_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.TauSignsQuant.tau_pos_mass_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'RamanujanTau.TauSignsQuant.tau_neg_mass_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "external_dependencies_used": [
+    "Same as deligne_2026_12_01.json: AxiomMath/Stacks and AxiomMath/Weil as proved foundations (docs/DEPENDENCY_FOOTPRINT.md)",
+    "PrimeNumberTheoremAnd's Wiener-Ikehara (Apache-2.0), ported via RamanujanLean"
+  ],
+  "review": "Machine-checked; no human expert review.",
+  "source_sha256": {
+    "RamanujanWeil/TauPort/DeligneConsequences.lean": "57548e78999a1621a4e9005eb0bb821655d100d8801ff2b8f80da0a58ef806e5",
+    "RamanujanWeil/TauPort/DeligneConsequencesAxioms.lean": "9f66506e17f9f2813369320eded300fcf9e91190befcc323216a6fb22a4dd575",
+    "RamanujanWeil/Arith/TFinal_Deligne.lean": "3e89715a997c4fd60ed05a8cb75cab9f4dbd1371ab4303a4c430b7596d93e694",
+    "RamanujanWeil.lean": "a3b55b90014e2c75cd5ddbc3e6406ad2be0ddffb8de8c45edce121d1eb8a7cc8",
+    "scripts/audit/public.lean": "554a2ecb90f536793d0bf78fa1af9f68e7d8a7ceee682fe73fb70d7763f65376"
+  }
+}

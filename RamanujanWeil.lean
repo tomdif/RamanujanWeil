@@ -157,3 +157,4 @@ import RamanujanWeil.Arith.DeuringG7ThetaJAxioms
 import RamanujanWeil.Arith.DeuringG7G2Desc2CanonAxioms
 import RamanujanWeil.Arith.TFinal_Deligne
 import RamanujanWeil.TauPort.RamanujanPetersson
+import RamanujanWeil.TauPort.DeligneConsequences
