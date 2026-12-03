@@ -27,7 +27,7 @@ theorem RamanujanWeil.TauPort.abs_tau_le_rpow_uncond {δ : ℝ} (hδ : 0 < δ) :
 These are in [`TauPort/RamanujanPetersson.lean`](RamanujanWeil/TauPort/RamanujanPetersson.lean) and
 also use only the standard axioms. They combine the prime bound below with the Hecke theory of τ:
 Mordell multiplicativity and the Hecke recurrence at prime powers. That theory is ported from
-RamanujanLean into [`TauPort/`](RamanujanWeil/TauPort) (113 files). Statements are unchanged,
+RamanujanLean into [`TauPort/`](RamanujanWeil/TauPort) (113 files for this step; 785 in all after the port below). Statements are unchanged,
 apart from `Finsupp.single` → `AddMonoidAlgebra.single` in Laurent-polynomial lemmas, which
 Mathlib's new `AddMonoidAlgebra` structure requires.
 
